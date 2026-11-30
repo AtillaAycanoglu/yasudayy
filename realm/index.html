@@ -7,99 +7,132 @@
 <title>Realm Rush</title>
 <style>
 :root{
-  --bg:#0b1730; --panel:rgba(10,18,38,.86); --line:rgba(255,255,255,.12);
-  --text:#eef3ff; --dim:#9fb0d0; --acc:#ffcc3d; --acc2:#3dd6ff; --bad:#ff5a5a;
+  --bg:#0b1730; --panel:rgba(10,18,38,.88); --line:rgba(255,255,255,.12);
+  --text:#eef3ff; --dim:#9fb0d0; --acc:#ffcc3d; --acc2:#3dd6ff; --bad:#ff5a5a; --good:#5bd67a; --gold:#ffd54a;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hud{position:fixed;z-index:5;display:none}
 .on{display:flex!important}
-#top{top:calc(var(--st) + 8px);left:8px;right:8px;gap:6px;align-items:stretch}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px;display:flex;
-  align-items:baseline;gap:5px;white-space:nowrap;min-width:0}
-.stat b{font-size:17px;font-variant-numeric:tabular-nums}
-.stat small{color:var(--dim);font-size:12px}
-.stat em{font-style:normal;color:#7dff9a;font-size:12px;font-variant-numeric:tabular-nums}
-.stat .ico{color:var(--acc);font-size:13px}
-#sTroops{flex:1;overflow:hidden}
-.ibtn{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:42px;font-weight:700;font-size:15px}
-#lb{top:calc(var(--st) + 56px);right:8px;flex-direction:column;background:var(--panel);border:1px solid var(--line);
-  border-radius:12px;padding:6px 8px;font-size:12px;min-width:132px;max-width:46vw}
-#lb .r{display:flex;align-items:center;gap:6px;padding:2px 0;font-variant-numeric:tabular-nums}
+#top{top:calc(var(--st) + 6px);left:6px;right:6px;gap:5px;align-items:stretch}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px 8px;display:flex;flex-direction:column;
+  justify-content:center;white-space:nowrap;min-width:0;line-height:1.15}
+.stat .v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.stat .s{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.stat .s em{font-style:normal;color:#7dff9a}
+#sTroops{flex:1.25}#sGold{flex:1}#sGold .v{color:var(--gold)}
+.ibtn{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:40px;font-weight:700;font-size:14px}
+#lb{top:calc(var(--st) + 56px);right:6px;flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:5px 7px;font-size:11.5px;width:150px}
+#lb .r{display:flex;align-items:center;gap:5px;padding:2px 0;font-variant-numeric:tabular-nums}
 #lb .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lb .k{color:var(--dim);width:16px}
+#lb .k{color:var(--dim);width:14px}
 #lb .r.me{color:var(--acc);font-weight:700}
 #lb .dot{width:9px;height:9px;border-radius:3px;flex:none}
 #lb.min .r:not(.me){display:none}
-#banner{position:fixed;z-index:6;left:50%;top:calc(var(--st) + 60px);transform:translateX(-50%);background:var(--panel);
-  border:1px solid var(--acc);color:var(--acc);border-radius:14px;padding:10px 16px;font-weight:700;font-size:15px;
-  text-align:center;display:none;max-width:92vw}
-#toasts{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 150px);display:flex;
+#log{top:calc(var(--st) + 56px);left:6px;flex-direction:column;gap:4px;width:calc(100vw - 172px);max-width:300px;pointer-events:none}
+.ev{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:9px;padding:4px 7px;font-size:11.5px;
+  pointer-events:auto;transition:opacity .4s}
+.ev.good{border-left-color:var(--good)}.ev.bad{border-left-color:var(--bad)}.ev.gold{border-left-color:var(--gold)}.ev.ally{border-left-color:var(--acc2)}
+.ev .acts{display:flex;gap:6px;margin-top:5px}
+.ev .acts button{flex:1;border-radius:7px;padding:4px;font-weight:700;font-size:12px;background:rgba(255,255,255,.1)}
+.ev .acts button.y{background:var(--good);color:#06210f}
+#banner{position:fixed;z-index:6;left:50%;top:calc(var(--st) + 58px);transform:translateX(-50%);background:var(--panel);
+  border:1px solid var(--acc);color:var(--acc);border-radius:14px;padding:9px 14px;font-weight:700;font-size:14px;
+  text-align:center;display:none;max-width:92vw;align-items:center;gap:10px}
+#banner button{color:var(--text);background:rgba(255,255,255,.12);border-radius:8px;padding:4px 10px;font-size:13px}
+#toasts{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 190px);display:flex;
   flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:92vw}
 .toast{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;
   transition:opacity .4s,transform .4s;text-align:center}
-.toast.good{border-color:#5bd67a}.toast.bad{border-color:var(--bad)}
-#bottom{left:8px;right:8px;bottom:calc(var(--sb) + 10px);flex-direction:column;gap:6px}
-#chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;
-  display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.toast.good{border-color:var(--good)}.toast.bad{border-color:var(--bad)}
+#bottom{left:6px;right:6px;bottom:calc(var(--sb) + 6px);flex-direction:column;gap:5px}
+#chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:12px;
+  display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
 .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.chip .x{color:var(--dim);margin-left:2px}
-#atk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 14px 10px}
-#atk .row{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-bottom:4px}
-#atk .row b{color:var(--text);font-size:15px;font-variant-numeric:tabular-nums}
-#ratio{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0}
-#ratio::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--p,40%),rgba(255,255,255,.15) var(--p,40%))}
-#ratio::-moz-range-track{height:8px;border-radius:4px;background:rgba(255,255,255,.15)}
-#ratio::-moz-range-progress{height:8px;border-radius:4px;background:var(--acc)}
-#ratio::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;margin-top:-10px;
-  box-shadow:0 0 0 4px rgba(255,204,61,.45)}
-#ratio::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px rgba(255,204,61,.45)}
+.chip .x{color:var(--dim)}
+#atk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 12px 6px}
+#atk .row{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+#atk .row b{color:var(--text);font-size:14px;font-variant-numeric:tabular-nums}
+#ratio{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0}
+#ratio::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--p,40%),rgba(255,255,255,.15) var(--p,40%))}
+#ratio::-moz-range-track{height:7px;border-radius:4px;background:rgba(255,255,255,.15)}
+#ratio::-moz-range-progress{height:7px;border-radius:4px;background:var(--acc)}
+#ratio::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-9px;box-shadow:0 0 0 4px rgba(255,204,61,.45)}
+#ratio::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px rgba(255,204,61,.45)}
+#bar{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
+#bar::-webkit-scrollbar{display:none}
+.bb{flex:1 0 46px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px 3px;border-radius:10px;font-size:10px;
+  font-variant-numeric:tabular-nums;color:var(--gold);min-width:46px}
+.bb canvas{width:26px;height:26px}
+.bb.no{opacity:.38}
+.bb.sel{background:rgba(255,204,61,.22);outline:1px solid var(--acc)}
 .screen{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,rgba(6,12,28,.55),rgba(6,12,28,.88));padding:calc(var(--st) + 16px) 16px calc(var(--sb) + 16px);overflow:auto}
-.card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;
-  display:flex;flex-direction:column;gap:14px;margin:auto}
-h1{margin:0;text-align:center;font-size:40px;letter-spacing:2px;line-height:1;
+  background:linear-gradient(180deg,rgba(6,12,28,.5),rgba(6,12,28,.86));padding:calc(var(--st) + 14px) 14px calc(var(--sb) + 14px);overflow:auto}
+.card{width:100%;max-width:430px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;
+  display:flex;flex-direction:column;gap:12px;margin:auto}
+h1{margin:0;text-align:center;font-size:38px;letter-spacing:2px;line-height:1;
   background:linear-gradient(90deg,#ffcc3d,#ff7a3d 50%,#3dd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{margin:-6px 0 0;text-align:center;color:var(--dim);font-size:14px}
-h2{margin:0;text-align:center;font-size:32px}
-label.f{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px}
+.tag{margin:-6px 0 0;text-align:center;color:var(--dim);font-size:13px}
+h2{margin:0;text-align:center;font-size:30px}
+label.f{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px}
 input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--line);
-  border-radius:12px;padding:11px 12px;outline:none;user-select:text;-webkit-user-select:text}
+  border-radius:12px;padding:10px 12px;outline:none;user-select:text;-webkit-user-select:text}
 input[type=text]:focus{border-color:var(--acc)}
 .seg{display:flex;background:rgba(255,255,255,.06);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;padding:9px 4px;border-radius:9px;font-size:14px;color:var(--dim)}
+.seg button{flex:1;padding:8px 2px;border-radius:9px;font-size:13px;color:var(--dim)}
 .seg button.sel{background:var(--acc);color:#1b1300;font-weight:700}
 .big{background:linear-gradient(90deg,#ffcc3d,#ff8a3d);color:#1b1300;font-weight:800;font-size:20px;letter-spacing:2px;
-  border-radius:14px;padding:15px;box-shadow:0 6px 24px rgba(255,140,61,.35)}
-.sec{background:rgba(255,255,255,.08);border-radius:14px;padding:13px;font-weight:600}
+  border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(255,140,61,.35)}
+.sec{background:rgba(255,255,255,.09);border-radius:12px;padding:11px;font-weight:600}
 .row2{display:flex;gap:8px}.row2>*{flex:1}
 details{font-size:13px;color:var(--dim);line-height:1.5}
+details ul{padding-left:18px;margin:6px 0}
 summary{cursor:pointer;color:var(--text);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.stats div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 4px}
-.stats b{display:block;font-size:20px}.stats small{color:var(--dim);font-size:11px}
-.foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim)}
+.stats div{background:rgba(255,255,255,.06);border-radius:12px;padding:9px 4px}
+.stats b{display:block;font-size:19px}.stats small{color:var(--dim);font-size:11px}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim);gap:8px}
 .foot button{color:var(--acc2);font-weight:600}
 #overTitle.win{color:var(--acc)}#overTitle.lose{color:var(--bad)}
 .sub{text-align:center;color:var(--dim);margin:-6px 0 0}
+#sheet{position:fixed;z-index:9;box-shadow:0 -8px 30px rgba(0,0,0,.5);left:6px;right:6px;bottom:calc(var(--sb) + 6px);display:none;flex-direction:column;gap:9px;
+  background:#0e1a36;border:1px solid var(--line);border-radius:18px;padding:14px;max-width:460px;margin:0 auto}
+#sheet .hd{display:flex;align-items:center;gap:10px}
+#sheet .sw{width:22px;height:22px;border-radius:6px;flex:none}
+#sheet .nm{font-size:18px;font-weight:800;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheet .tg{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--dim)}
+#sheet .tg.ally{background:rgba(61,214,255,.2);color:var(--acc2)}#sheet .tg.tr{background:rgba(255,90,90,.2);color:var(--bad)}
+#sheet .x{font-size:20px;color:var(--dim);padding:0 4px}
+#sheet .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+#sheet .grid div{background:rgba(255,255,255,.06);border-radius:10px;padding:6px 2px;font-variant-numeric:tabular-nums}
+#sheet .grid b{display:block;font-size:15px}#sheet .grid small{font-size:10.5px;color:var(--dim)}
+#sheet .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#sheet .acts button{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 6px;font-weight:700;font-size:13px}
+#sheet .acts button.red{background:rgba(255,90,90,.25)}#sheet .acts button.blue{background:rgba(61,214,255,.22)}
+#sheet .acts button:disabled{opacity:.35}
+#sheet .emo{display:flex;justify-content:space-between}
+#sheet .emo button{font-size:22px;padding:4px 6px;border-radius:8px}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 
 <div id="top" class="hud">
-  <div class="stat" id="sTroops"><span class="ico">⚔</span><b id="hTroops">0</b><small id="hMax">/0</small><em id="hRate">+0</em></div>
-  <div class="stat"><span class="ico">◼</span><b id="hLand">0%</b></div>
+  <div class="stat" id="sTroops"><span class="v">⚔ <span id="hTroops">0</span></span><span class="s">/<span id="hMax">0</span> <em id="hRate"></em></span></div>
+  <div class="stat" id="sGold"><span class="v">◉ <span id="hGold">0</span></span><span class="s"><em id="hGRate"></em></span></div>
+  <div class="stat"><span class="v" id="hLand">0%</span><span class="s" id="hWin"></span></div>
   <button class="ibtn" id="bSpeed">1×</button>
   <button class="ibtn" id="bPause">❚❚</button>
 </div>
+<div id="log" class="hud"></div>
 <div id="lb" class="hud"></div>
-<div id="banner"></div>
+<div id="banner"><span id="bannerTxt"></span><button id="bannerX">✕</button></div>
 <div id="toasts"></div>
 <div id="bottom" class="hud">
   <div id="chips"></div>
@@ -107,7 +140,9 @@ summary{cursor:pointer;color:var(--text);font-weight:600}
     <div class="row"><span><span data-t="attack"></span> <b id="ratioPct">40%</b></span><span>⚔ <b id="ratioAmt">0</b></span></div>
     <input type="range" id="ratio" min="5" max="100" step="5" value="40">
   </div>
+  <div id="bar"></div>
 </div>
+<div id="sheet"></div>
 
 <div id="menu" class="screen">
   <div class="card">
@@ -116,13 +151,15 @@ summary{cursor:pointer;color:var(--text);font-weight:600}
     <div><label class="f" data-t="name"></label><input type="text" id="nameIn" maxlength="14" autocomplete="off"></div>
     <div><label class="f" data-t="map"></label>
       <div class="seg" id="segMap"><button data-v="cont" data-t="mCont"></button><button data-v="arch" data-t="mArch"></button><button data-v="pan" data-t="mPan"></button></div></div>
-    <div><label class="f" data-t="bots"></label>
-      <div class="seg" id="segBots"><button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="40">40</button></div></div>
+    <div><label class="f" data-t="nations"></label>
+      <div class="seg" id="segBots"><button data-v="6">6</button><button data-v="12">12</button><button data-v="20">20</button><button data-v="30">30</button></div></div>
+    <div><label class="f" data-t="tribes"></label>
+      <div class="seg" id="segTribes"><button data-v="0">0</button><button data-v="20">20</button><button data-v="40">40</button><button data-v="70">70</button></div></div>
     <div><label class="f" data-t="diff"></label>
-      <div class="seg" id="segDiff"><button data-v="e" data-t="dE"></button><button data-v="n" data-t="dN"></button><button data-v="h" data-t="dH"></button></div></div>
+      <div class="seg" id="segDiff"><button data-v="e" data-t="dE"></button><button data-v="m" data-t="dM"></button><button data-v="h" data-t="dH"></button><button data-v="i" data-t="dI"></button></div></div>
     <button class="big" id="bPlay" data-t="play"></button>
-    <details><summary data-t="how"></summary><p data-t="howTxt"></p></details>
-    <div class="foot"><span id="statLine"></span><button id="bLang"></button></div>
+    <details><summary data-t="how"></summary><ul id="howList"></ul></details>
+    <div class="foot"><span id="statLine"></span><button id="bSound"></button><button id="bLang"></button></div>
   </div>
 </div>
 
@@ -150,84 +187,135 @@ summary{cursor:pointer;color:var(--text);font-weight:600}
 
 <script>
 'use strict';
-/* ============================================================ i18n */
+/* ================================================================ i18n */
 const STR = {
   en: {
-    tag: 'Conquer the world, one pixel at a time', name: 'Your name', map: 'Map', mCont: 'Continent', mArch: 'Islands',
-    mPan: 'Pangaea', bots: 'Opponents', diff: 'Difficulty', dE: 'Easy', dN: 'Normal', dH: 'Hard', play: 'PLAY',
+    tag: 'Expand, trade, ally, betray, nuke', name: 'Your name', map: 'Map', mCont: 'Continent', mArch: 'Islands', mPan: 'Pangaea',
+    nations: 'Nations (AI)', tribes: 'Tribes', diff: 'Difficulty', dE: 'Easy', dM: 'Medium', dH: 'Hard', dI: 'Impossible', play: 'PLAY',
     how: 'How to play',
-    howTxt: 'Tap wilderness or an enemy next to your border to attack with the share of troops set on the slider. ' +
-      'Your army grows fastest when it is about half full, so keep fighting instead of sitting at the cap. ' +
-      'Defenders with many troops on little land are expensive to attack. Tap land across the water to send a boat. ' +
-      'Tap an attack chip to retreat. Pinch to zoom, drag to move. Rule 80% of the land to win.',
+    how1: 'Tap wilderness or an enemy next to your border to attack with the share of troops set on the slider.',
+    how2: 'Troops grow fastest at about half of your cap. Cities raise the cap.',
+    how3: 'Gold flows in every second. Ports send trade ships to other ports: both sides earn gold.',
+    how4: 'Pick a building below, then tap your land. Defense posts make nearby land 5× costlier to take.',
+    how5: 'A missile silo lets you launch atom and hydrogen bombs. SAM launchers shoot down incoming nukes.',
+    how6: 'Long-press a realm (or tap it in the leaderboard) to ally, break alliances, send troops, gold or emojis.',
+    how7: 'Land cut off and surrounded by one enemy is annexed by it. Rule 80% of the land to win.',
     stats: 'Games {0} · Wins {1} · Best {2}', spawn: 'Tap land to pick your start · {0}', attack: 'Attack',
     paused: 'Paused', resume: 'Resume', restart: 'Restart', menu: 'Main menu', win: 'VICTORY', lose: 'DEFEATED',
     winSub: 'You rule {0} of the world.', loseSub: 'Your realm has fallen.', domSub: '{0} rules the world.',
     spectate: 'Spectate', again: 'Play again', time: 'Time', peak: 'Peak land', kills: 'Conquered',
-    elim: '{0} was wiped out', youElim: 'You conquered {0}!', boatNo: 'No sea route there', boatMax: 'Max 3 boats at sea',
-    boatGo: 'Boat launched', boatLost: 'Your boat was repelled', notEnough: 'Not enough troops', water: 'That is water',
-    neutral: 'Wilderness', underAttack: '{0} is attacking you!', pct: '{0}%', lang: 'Türkçe', you: 'You',
+    elim: '{0} was wiped out', youElim: 'You conquered {0}! +{1} gold', boatNo: 'No sea route there', boatMax: 'Max 3 boats at sea',
+    boatGo: 'Boat launched', boatLost: 'Your landing was repelled', notEnough: 'Not enough troops', water: 'That is water',
+    neutral: 'Wilderness', underAttack: '{0} is attacking you!', pct: '{0}%', lang: 'Türkçe', you: 'You', toWin: 'win {0}',
+    city: 'City', port: 'Port', defense: 'Defense', silo: 'Silo', sam: 'SAM', warship: 'Warship', atom: 'Atom', hydro: 'H-Bomb',
+    buildHint: 'Tap your land: {0}', nukeHint: 'Tap the target: {0}', shipHint: 'Tap near one of your ports: {0}',
+    noGold: 'Not enough gold', noSpot: "Can't build there", needPort: 'Build a port first', needCoast: 'Ports must touch the sea',
+    needSilo: 'Build a missile silo first', siloCd: 'Silos are reloading', built: '{0} built', immune: 'Spawn protection: no attacks on players yet',
+    allyReq: '{0} proposes an alliance', accept: 'Accept', reject: 'Reject', allied: 'Alliance with {0}', allyNo: '{0} refused the alliance',
+    allyEnd: 'Alliance with {0} expired', betrayed: '{0} betrayed you!', youBetray: 'You broke the alliance with {0}. You are a traitor for 30s.',
+    reqAlly: '🤝 Ally', breakAlly: '✂ Break alliance', sendT: '⚔ Send {0}', sendG: '◉ Send {0}',
+    attackP: '⚔ Attack', sentT: 'Sent {0} troops to {1}', sentG: 'Sent {0} gold to {1}', reqSent: 'Alliance request sent',
+    nukeIn: '☢ {0} launched a nuke at you!', intercepted: 'SAM shot down a nuke', trade: '+{0} gold from trade',
+    capTrade: 'Warship captured a trade ship: +{0}', lostTrade: '{0} captured your trade ship', sunk: 'Your boat was sunk',
+    annex: '{0} annexed surrounded land', traitor: 'Traitor', ally: 'Ally', tribe: 'Tribe', nation: 'Nation', human: 'You',
+    troops: 'Troops', gold: 'Gold', land: 'Land', cities: 'Cities', ports: 'Ports', defs: 'Defenses', expires: 'ends in {0}',
+    soundOn: '🔊', soundOff: '🔇', nukes: 'Silos',
   },
   tr: {
-    tag: 'Dünyayı piksel piksel fethet', name: 'Adın', map: 'Harita', mCont: 'Kıta', mArch: 'Adalar', mPan: 'Pangea',
-    bots: 'Rakipler', diff: 'Zorluk', dE: 'Kolay', dN: 'Normal', dH: 'Zor', play: 'OYNA', how: 'Nasıl oynanır',
-    howTxt: 'Sınırındaki tarafsız topraklara ya da bir düşmana dokun: kaydırıcıda seçtiğin oranda askerle saldırırsın. ' +
-      'Ordun yarı doluyken en hızlı büyür, sınırda bekleyip durma. ' +
-      'Az toprakta çok askeri olan rakibe saldırmak pahalıdır. Denizin karşısındaki karaya dokunursan gemi gönderirsin. ' +
-      'Geri çekilmek için saldırı etiketine dokun. İki parmakla yakınlaştır, sürükleyerek gez. Kazanmak için karaların %80\'ini al.',
-    stats: 'Oyun {0} · Galibiyet {1} · En iyi {2}', spawn: 'Başlangıç yerini seçmek için karaya dokun · {0}',
-    attack: 'Saldırı', paused: 'Duraklatıldı', resume: 'Devam', restart: 'Yeniden başla', menu: 'Ana menü',
-    win: 'ZAFER', lose: 'YENİLDİN', winSub: 'Dünyanın {0} kadarı senin.', loseSub: 'Krallığın düştü.',
-    domSub: '{0} dünyaya hükmediyor.', spectate: 'İzle', again: 'Tekrar oyna', time: 'Süre', peak: 'En geniş toprak',
-    kills: 'Fethedilen', elim: '{0} yok edildi', youElim: '{0} fethedildi!', boatNo: 'Oraya deniz yolu yok',
-    boatMax: 'Denizde en fazla 3 gemi', boatGo: 'Gemi yola çıktı', boatLost: 'Gemin püskürtüldü',
-    notEnough: 'Yeterli asker yok', water: 'Orası deniz', neutral: 'Tarafsız', underAttack: '{0} sana saldırıyor!',
-    pct: '%{0}', lang: 'English', you: 'Sen',
+    tag: 'Genişle, ticaret yap, ittifak kur, ihanet et, bombala', name: 'Adın', map: 'Harita', mCont: 'Kıta', mArch: 'Adalar', mPan: 'Pangea',
+    nations: 'Uluslar (yapay zekâ)', tribes: 'Kabileler', diff: 'Zorluk', dE: 'Kolay', dM: 'Orta', dH: 'Zor', dI: 'İmkânsız', play: 'OYNA',
+    how: 'Nasıl oynanır',
+    how1: 'Sınırındaki tarafsız toprağa ya da bir düşmana dokun: kaydırıcıda seçtiğin oranda askerle saldırırsın.',
+    how2: 'Askerler, sınırının yarısı civarındayken en hızlı artar. Şehirler sınırı yükseltir.',
+    how3: 'Her saniye altın gelir. Limanlar başka limanlara ticaret gemisi yollar: iki taraf da altın kazanır.',
+    how4: 'Alttan bir yapı seç, sonra toprağına dokun. Savunma kulesi yakındaki toprağı almayı 5 kat pahalı yapar.',
+    how5: 'Füze silosu atom ve hidrojen bombası atmanı sağlar. SAM rampaları gelen bombaları düşürür.',
+    how6: 'Bir krallığa uzun bas (ya da sıralamada üstüne dokun): ittifak kur, boz, asker, altın ya da emoji gönder.',
+    how7: 'Kopmuş ve tek bir düşmanla çevrili toprağı o düşman ilhak eder. Kazanmak için karaların %80\'ini al.',
+    stats: 'Oyun {0} · Galibiyet {1} · En iyi {2}', spawn: 'Başlangıç yerini seçmek için karaya dokun · {0}', attack: 'Saldırı',
+    paused: 'Duraklatıldı', resume: 'Devam', restart: 'Yeniden başla', menu: 'Ana menü', win: 'ZAFER', lose: 'YENİLDİN',
+    winSub: 'Dünyanın {0} kadarı senin.', loseSub: 'Krallığın düştü.', domSub: '{0} dünyaya hükmediyor.',
+    spectate: 'İzle', again: 'Tekrar oyna', time: 'Süre', peak: 'En geniş toprak', kills: 'Fethedilen',
+    elim: '{0} yok edildi', youElim: '{0} fethedildi! +{1} altın', boatNo: 'Oraya deniz yolu yok', boatMax: 'Denizde en fazla 3 gemi',
+    boatGo: 'Gemi yola çıktı', boatLost: 'Çıkarman püskürtüldü', notEnough: 'Yeterli asker yok', water: 'Orası deniz',
+    neutral: 'Tarafsız', underAttack: '{0} sana saldırıyor!', pct: '%{0}', lang: 'English', you: 'Sen', toWin: 'hedef {0}',
+    city: 'Şehir', port: 'Liman', defense: 'Savunma', silo: 'Silo', sam: 'SAM', warship: 'Savaş gemisi', atom: 'Atom', hydro: 'H-Bomba',
+    buildHint: 'Toprağına dokun: {0}', nukeHint: 'Hedefe dokun: {0}', shipHint: 'Limanlarından birinin yakınına dokun: {0}',
+    noGold: 'Yeterli altın yok', noSpot: 'Oraya kurulamaz', needPort: 'Önce liman kur', needCoast: 'Liman denize değmeli',
+    needSilo: 'Önce füze silosu kur', siloCd: 'Silolar dolduruluyor', built: '{0} kuruldu', immune: 'Başlangıç koruması: henüz oyunculara saldırılamaz',
+    allyReq: '{0} ittifak teklif ediyor', accept: 'Kabul', reject: 'Reddet', allied: '{0} ile ittifak', allyNo: '{0} ittifakı reddetti',
+    allyEnd: '{0} ile ittifak sona erdi', betrayed: '{0} sana ihanet etti!', youBetray: '{0} ile ittifakı bozdun. 30 sn boyunca hainsin.',
+    reqAlly: '🤝 İttifak', breakAlly: '✂ İttifakı boz', sendT: '⚔ {0} gönder', sendG: '◉ {0} gönder',
+    attackP: '⚔ Saldır', sentT: '{1} krallığına {0} asker gönderildi', sentG: '{1} krallığına {0} altın gönderildi', reqSent: 'İttifak teklifi gönderildi',
+    nukeIn: '☢ {0} sana nükleer bomba attı!', intercepted: 'SAM bir bombayı düşürdü', trade: 'Ticaretten +{0} altın',
+    capTrade: 'Savaş gemin bir ticaret gemisi ele geçirdi: +{0}', lostTrade: '{0} ticaret gemini ele geçirdi', sunk: 'Gemin batırıldı',
+    annex: '{0} çevrili toprakları ilhak etti', traitor: 'Hain', ally: 'Müttefik', tribe: 'Kabile', nation: 'Ulus', human: 'Sen',
+    troops: 'Asker', gold: 'Altın', land: 'Toprak', cities: 'Şehir', ports: 'Liman', defs: 'Savunma', expires: '{0} sonra biter',
+    soundOn: '🔊', soundOff: '🔇', nukes: 'Silo',
   },
 };
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('rr_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('rr_' + k, JSON.stringify(v)); } catch (e) {} },
+  get(k, d) { try { const v = localStorage.getItem('rr2_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('rr2_' + k, JSON.stringify(v)); } catch (e) {} },
 };
 let lang = store.get('lang', (navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en');
-function t(k, ...a) { let s = (STR[lang] && STR[lang][k]) || STR.en[k] || k; a.forEach((v, i) => { s = s.replace('{' + i + '}', v); }); return s; }
+function t(k, ...a) { let s = (STR[lang] && STR[lang][k]) || STR.en[k] || k; a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; }
 const pct = v => t('pct', v);
+const $ = id => document.getElementById(id);
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
-  $('bLang').textContent = t('lang');
-  updateStatLine();
+  $('howList').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(k => '<li>' + esc(t('how' + k)) + '</li>').join('');
+  $('bLang').textContent = t('lang'); $('bSound').textContent = soundOn ? t('soundOn') : t('soundOff');
+  updateStatLine(); buildBar();
 }
-const $ = id => document.getElementById(id);
 
-/* ============================================================ constants */
-const TICK = 0.1;                       // simulation step (s)
-const TERR_COST = [0, 1, 1.5, 2.6];     // water, plains, highlands, mountains
-const NEUTRAL_COST = 1.0, ENEMY_BASE = 2.2, DEF_MULT = 1.6, DEF_LOSS = 0.8;
-const LAND_INC = 0.03, BASE_INC = 1.5, INTEREST = 0.07, CAP_BASE = 150, CAP_CELL = 10;
-const START_TROOPS = 150, BOAT_SPEED = 1.3, MAX_BOATS = 3, WIN_FRAC = 0.8;
-const DIFF = {
-  e: { think: [1.5, 2.8], minFill: 0.5, frac: [0.2, 0.4], aggr: 1.7, mult: 0.88, human: 1.15 },
-  n: { think: [0.9, 1.8], minFill: 0.35, frac: [0.3, 0.55], aggr: 1.2, mult: 1.0, human: 1.0 },
-  h: { think: [0.5, 1.1], minFill: 0.25, frac: [0.35, 0.65], aggr: 0.95, mult: 1.12, human: 0.85 },
+/* ================================================================ rules
+   Numbers follow the genre's usual model. One map cell stands for TS "tiles", so the
+   per-tile formulas are applied with TS tiles per cell. */
+const TICK = 0.1, TS = 8, SPEED = 0.45, WIN_FRAC = 0.8, MAX_BOATS = 3, IMMUNE_S = 5;
+const TERRAIN = [null, { mag: 80, cost: 16.5 }, { mag: 100, cost: 20 }, { mag: 120, cost: 25 }];
+const UT = {
+  city:    { cost: n => Math.min(1e6, 125e3 * 2 ** n), time: 20, s: true },
+  port:    { cost: n => Math.min(1e6, 125e3 * 2 ** n), time: 20, s: true },
+  defense: { cost: n => Math.min(250e3, 50e3 * (n + 1)), time: 50, s: true },
+  silo:    { cost: () => 1e6, time: 100, s: true },
+  sam:     { cost: n => Math.min(3e6, 1.5e6 * (n + 1)), time: 30, s: true },
+  warship: { cost: n => Math.min(1e6, 250e3 * (n + 1)) },
+  atom:    { cost: () => 750e3, nuke: true, r1: 4, r2: 11 },
+  hydro:   { cost: () => 5e6, nuke: true, r1: 28, r2: 36 },
 };
+const BUILD_ORDER = ['city', 'port', 'defense', 'silo', 'sam', 'warship', 'atom', 'hydro'];
+const CITY_CAP = 250e3, DEF_R = 11, SAM_R = 25, SILO_CD = 90, SAM_CD = 90, ALLY_S = 300, TRAITOR_S = 30;
+const DIFF = {
+  e: { atkFill: 0.6, cap: 0.5, grow: 0.9, start: 12500, think: [1.4, 2.4], frac: [0.15, 0.3], aggr: 1.5, build: 0.4, nuke: 0.15, accept: 0.55 },
+  m: { atkFill: 0.5, cap: 0.75, grow: 0.95, start: 18750, think: [1.0, 1.8], frac: [0.2, 0.4], aggr: 1.2, build: 0.7, nuke: 0.35, accept: 0.45 },
+  h: { atkFill: 0.45, cap: 1, grow: 1, start: 25000, think: [0.7, 1.3], frac: [0.25, 0.5], aggr: 1.0, build: 0.9, nuke: 0.6, accept: 0.35 },
+  i: { atkFill: 0.4, cap: 1.25, grow: 1.05, start: 31250, think: [0.5, 1.0], frac: [0.3, 0.55], aggr: 0.85, build: 1, nuke: 0.85, accept: 0.25 },
+};
+const EMOJIS = ['👋', '🤝', '😀', '😡', '💀', '🔥', '😭', '🏳️'];
 const SYL_A = ['Nor', 'Vel', 'Kar', 'Zan', 'Ost', 'Mir', 'Tal', 'Dra', 'Sel', 'Bri', 'Eld', 'Fen', 'Gor', 'Hal', 'Ira', 'Jor',
   'Lum', 'Mor', 'Pyr', 'Quin', 'Rav', 'Syl', 'Tor', 'Ul', 'Vor', 'Wes', 'Yr', 'Zep', 'Ash', 'Cael', 'Dun', 'Ker'];
 const SYL_B = ['ia', 'heim', 'mark', 'dor', 'land', 'grad', 'stan', 'ora', 'eth', 'wyn', 'mere', 'holt', 'vale', 'gard', 'ion', 'ar'];
+const TRIBE_A = ['Ak', 'Bo', 'Da', 'Gu', 'Ka', 'Lo', 'Mu', 'Na', 'Ru', 'Ta', 'Wa', 'Zu', 'Ish', 'Ok', 'Ub', 'Ye'];
+const TRIBE_B = ['ri', 'tu', 'ka', 'mo', 'na', 'go', 'li', 'wa', 'ba', 'ze'];
 
-/* ============================================================ state */
-let W = 170, H = 280, N = W * H;
-let terr, owner, region, tcol, distT, dmarkArr, prevArr, queueArr;
-let R = 0, regionCnt;                   // per-player cell count in each land region
-let players = [], NP = 0, me = 1, attacks = [], attackIdx, adj, boats = [];
-let totalLand = 0, phase = 'menu', demo = false, spawnTimer = 0, gameTime = 0, tickN = 0;
-let speed = 1, paused = false, acc = 0, ratio = 0.4;
-let settings = store.get('settings', { map: 'cont', bots: 20, diff: 'n', name: '' });
-let stats = { peak: 0, kills: 0 }, alertAt = {}, needRender = true, dirty = [];
+/* ================================================================ state */
+let W = 220, H = 380, N = W * H;
+let terr, owner, region, tcol, distT, dmarkArr, prevArr, queueArr, fallout, compArr;
+let R = 0, regionCnt;
+let players = [], NP = 0, me = 1, attacks = [], attackIdx, adj, rel;
+let units = [], buildingAt = new Map(), boats = [], trades = [], nukes = [], fx = [], tradeCache = new Map();
+let totalLand = 0, phase = 'menu', demo = false, spawnTimer = 0, gameTime = 0, tickN = 0, playStart = 0;
+let speed = 1, paused = false, acc = 0, ratio = 0.4, buildMode = null, sheetPid = 0;
+let settings = Object.assign({ map: 'cont', bots: 12, tribes: 40, diff: 'm', name: '' }, store.get('settings', {}));
+let soundOn = store.get('sound', true);
+let stats = { peak: 0, kills: 0 }, alertAt = {}, needRender = true, dirty = [], falloutCells = [];
 let off, offctx, img, buf32;
 let pa = -1, pb = -1, pc = -1, nAtk = false;
+const ME = () => players[me];
 
-/* ============================================================ rng & noise */
+/* ================================================================ helpers */
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function makeNoise(rng) {
   const p = new Float32Array(65536); for (let i = 0; i < p.length; i++) p[i] = rng();
@@ -241,45 +329,61 @@ function makeNoise(rng) {
 }
 function fbm(n, x, y, oct) { let s = 0, a = 1, f = 1, nm = 0; for (let o = 0; o < oct; o++) { s += a * n(x * f + o * 17.3, y * f + o * 31.7); nm += a; a *= 0.5; f *= 2; } return s / nm; }
 const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const rgb32 = (r, g, b) => (255 << 24 | b << 16 | g << 8 | r) >>> 0;
 const mix = (a, b, k) => a + (b - a) * k;
+const cx_ = i => i % W, cy_ = i => (i / W) | 0;
+const dist = (a, b) => Math.hypot(cx_(a) - cx_(b), cy_(a) - cy_(b));
+function fmt(n) { n = Math.max(0, n); return n < 1000 ? String(n | 0) : n < 1e5 ? (n / 1000).toFixed(1) + 'K' : n < 1e6 ? (n / 1000 | 0) + 'K' : (n / 1e6).toFixed(n < 1e7 ? 2 : 1) + 'M'; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function hsl(h, s, l) {
+  const f = n => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  return [f(0) * 255 | 0, f(8) * 255 | 0, f(4) * 255 | 0];
+}
+function isCoast(i) { const x = i % W; return (x > 0 && !terr[i - 1]) || (x < W - 1 && !terr[i + 1]) || (i >= W && !terr[i - W]) || (i < N - W && !terr[i + W]); }
+function waterNeighbor(i) { const x = i % W; for (const n of [i - W, i + W, x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1]) if (n >= 0 && n < N && !terr[n]) return n; return -1; }
 
-/* ============================================================ map */
+/* ================================================================ map */
 function genMap(type, seed) {
   const rng = mulberry32(seed), n1 = makeNoise(rng), n2 = makeNoise(rng);
   const e = new Float32Array(N);
-  const freq = type === 'arch' ? 9 : type === 'pan' ? 4 : 5.5;
-  const L = Math.max(W, H);
+  const freq = type === 'arch' ? 9 : type === 'pan' ? 4 : 5.5, L = Math.max(W, H);
   for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
-    const h = fbm(n1, x / L * freq, y / L * freq, 5);
+    const h = fbm(n1, x / L * freq, y / L * freq, 6);
     const dx = (x / W - 0.5) * 2, dy = (y / H - 0.5) * 2, d2 = dx * dx + dy * dy;
     let v = type === 'arch' ? h - d2 * 0.22 : type === 'pan' ? h * 0.7 - d2 * d2 * 0.5 : h - d2 * 0.5;
     if (x < 3 || y < 3 || x >= W - 3 || y >= H - 3) v = -9;
     e[i] = v;
   }
-  const landFrac = type === 'arch' ? 0.36 : type === 'pan' ? 0.62 : 0.5;
+  const landFrac = type === 'arch' ? 0.38 : type === 'pan' ? 0.62 : 0.5;
   const sorted = Float32Array.from(e).sort();
   const sea = sorted[Math.floor(N * (1 - landFrac))];
   const landVals = sorted.subarray(Math.floor(N * (1 - landFrac)));
-  const hiT = landVals[Math.floor(landVals.length * 0.8)], mtT = landVals[Math.floor(landVals.length * 0.94)];
+  const hiT = landVals[Math.floor(landVals.length * 0.72)], mtT = landVals[Math.floor(landVals.length * 0.92)];
   terr = new Uint8Array(N);
   for (let i = 0; i < N; i++) terr[i] = e[i] < sea ? 0 : e[i] >= mtT ? 3 : e[i] >= hiT ? 2 : 1;
-  // drop specks of land, then label the remaining landmasses
-  computeRegions(40);
-  // colours
+  computeRegions(60);
   tcol = new Uint32Array(N);
+  const span = Math.max(1e-6, landVals[landVals.length - 1] - sea);
   for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
-    const g = fbm(n2, x * 0.09, y * 0.09, 3), j = (rng() - 0.5) * 10;
+    const g = fbm(n2, x * 0.07, y * 0.07, 3), j = (rng() - 0.5) * 6;
     let r, gg, b;
     if (!terr[i]) {
-      const depth = Math.min(1, Math.max(0, (sea - e[i]) * 6));
-      r = mix(38, 14, depth); gg = mix(94, 38, depth); b = mix(150, 84, depth);
-    } else if (terr[i] === 1) {
-      const c = e[i] - sea;
-      if (c < 0.006) { r = 214; gg = 200; b = 140; } else { r = mix(122, 86, g); gg = mix(178, 140, g); b = mix(86, 62, g); }
-    } else if (terr[i] === 2) { r = mix(142, 118, g); gg = mix(150, 128, g); b = mix(92, 76, g); }
-    else { const k = Math.min(1, (e[i] - mtT) * 9); r = mix(150, 235, k); gg = mix(146, 235, k); b = mix(140, 240, k); }
-    tcol[i] = rgb32(Math.max(0, Math.min(255, r + j)) | 0, Math.max(0, Math.min(255, gg + j)) | 0, Math.max(0, Math.min(255, b + j)) | 0);
+      const depth = Math.min(1, Math.max(0, (sea - e[i]) * 7));
+      r = mix(52, 16, depth); gg = mix(108, 42, depth); b = mix(160, 92, depth);
+    } else {
+      const hgt = (e[i] - sea) / span;
+      if (terr[i] === 1) {
+        if (e[i] - sea < 0.005) { r = 212; gg = 198; b = 142; }
+        else { r = mix(118, 92, g) + hgt * 30; gg = mix(170, 142, g) + hgt * 10; b = mix(82, 64, g); }
+      } else if (terr[i] === 2) { r = mix(150, 128, g); gg = mix(152, 130, g); b = mix(98, 80, g); }
+      else { const k = Math.min(1, (e[i] - mtT) / span * 6); r = mix(132, 236, k); gg = mix(128, 236, k); b = mix(124, 242, k); }
+      // hillshade, light from the north-west
+      const ex = x > 0 && x < W - 1 && y > 0 && y < H - 1 ? (e[i - W - 1] - e[i + W + 1]) : 0;
+      const sh = clamp(1 + ex * (terr[i] === 1 ? 6 : 10), 0.72, 1.28);
+      r *= sh; gg *= sh; b *= sh;
+    }
+    tcol[i] = rgb32(clamp(r + j, 0, 255) | 0, clamp(gg + j, 0, 255) | 0, clamp(b + j, 0, 255) | 0);
   }
 }
 function computeRegions(minSize) {
@@ -302,48 +406,52 @@ function computeRegions(minSize) {
     else { for (let k = 0; k < n; k++) region[q[k]] = r; r++; }
   }
   for (let i = 0; i < N; i++) if (region[i] === -2) region[i] = -1;
-  R = r;
-  totalLand = 0; for (let i = 0; i < N; i++) if (terr[i]) totalLand++;
+  R = r; totalLand = 0; for (let i = 0; i < N; i++) if (terr[i]) totalLand++;
 }
 
-/* ============================================================ players */
-function makePlayers(nBots, human) {
-  players = [null]; NP = nBots + 2;
-  const used = new Set();
-  const mk = (id, name, h, isBot) => {
-    const s = isBot ? 0.62 : 0.95, l = isBot ? 0.55 : 0.58;
-    const [r, g, b] = hsl(h, s, l);
-    return { id, name, r, g, b, border: rgb32(r * 0.55 | 0, g * 0.55 | 0, b * 0.55 | 0), bot: isBot, alive: true,
-      troops: START_TROOPS, cells: 0, mult: 1, next: rand(0.5, 2), boatCd: 0, lx: 0, ly: 0, ld: 0, killer: 0 };
+/* ================================================================ players */
+function makePlayers(nNations, nTribes, human) {
+  players = [null]; NP = nNations + nTribes + 2;
+  const used = new Set(), D = DIFF[demo ? 'm' : settings.diff];
+  const mk = (id, name, type, h) => {
+    const [r, g, b] = type === 'human' ? hsl(0.13, 0.95, 0.56) : type === 'tribe' ? hsl(h, 0.22, rand(0.5, 0.62)) : hsl(h, 0.68, 0.54);
+    const p = { id, name, type, r, g, b, border: rgb32(r * 0.5 | 0, g * 0.5 | 0, b * 0.5 | 0), alive: true, cells: 0, gold: 0,
+      troops: 25000, capM: 1, growM: 1, next: rand(0.5, 2), boatCd: 0, lx: 0, ly: 0, ld: 0, killer: 0,
+      allies: new Map(), traitorUntil: -1, nukeCd: 0, emoji: null, emojiUntil: 0, target: 0, cnt: {}, done: {}, pend: new Map() };
+    for (const k of BUILD_ORDER) { p.cnt[k] = 0; p.done[k] = 0; }
+    if (type === 'tribe') { p.capM = 1 / 3; p.growM = 0.5; p.troops = 10000; }
+    if (type === 'nation') { p.capM = D.cap; p.growM = D.grow; p.troops = D.start; }
+    return p;
   };
-  players.push(mk(1, human ? (settings.name || t('you')) : rndName(used), human ? 0.13 : Math.random(), !human));
-  for (let k = 0; k < nBots; k++) {
-    let h = (0.13 + (k + 1) * 0.618034) % 1;
-    if (Math.abs(h - 0.13) < 0.05) h = (h + 0.1) % 1;   // keep gold for the human
-    players.push(mk(k + 2, rndName(used), h, true));
+  players.push(mk(1, human ? (settings.name || t('you')) : rndName(used, SYL_A, SYL_B), human ? 'human' : 'nation', 0.13));
+  for (let k = 0; k < nNations; k++) {
+    let h = (0.13 + (k + 1) * 0.618034) % 1; if (Math.abs(h - 0.13) < 0.05) h = (h + 0.1) % 1;
+    players.push(mk(players.length, rndName(used, SYL_A, SYL_B), 'nation', h));
   }
-  const D = DIFF[demo ? 'n' : settings.diff];
-  for (const p of players) if (p && p.bot) p.mult = D.mult;
+  for (let k = 0; k < nTribes; k++) players.push(mk(players.length, rndName(used, TRIBE_A, TRIBE_B), 'tribe', Math.random()));
 }
-function rndName(used) { let n; do { n = SYL_A[Math.random() * SYL_A.length | 0] + SYL_B[Math.random() * SYL_B.length | 0]; } while (used.has(n)); used.add(n); return n; }
-function hsl(h, s, l) {
-  const f = n => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
-  return [f(0) * 255 | 0, f(8) * 255 | 0, f(4) * 255 | 0];
-}
-const maxTroops = p => CAP_BASE + p.cells * CAP_CELL;
+function rndName(used, A, B) { let n, k = 0; do { n = A[Math.random() * A.length | 0] + B[Math.random() * B.length | 0]; if (++k > 50) n += k; } while (used.has(n)); used.add(n); return n; }
+const maxTroops = p => (2 * (Math.pow(Math.max(1, p.cells) * TS, 0.6) * 1000 + 50000) + p.done.city * CITY_CAP) * p.capM;
+function growthPerTick(p) { const mx = maxTroops(p); return (10 + Math.pow(Math.max(0, p.troops), 0.73) / 4) * (1 - p.troops / mx) * p.growM; }
+const goldPerTick = p => p.type === 'tribe' ? 0 : 100 + p.cells * 0.02;
+const allied = (a, b) => a > 0 && b > 0 && players[a].allies.has(b);
+const isTraitor = p => p.traitorUntil > gameTime;
+const relOf = (a, b) => rel[a * NP + b];
+function addRel(a, b, v) { if (a && b) rel[a * NP + b] = clamp(rel[a * NP + b] + v, -1, 1); }
 
 function setOwner(i, p) {
   const o = owner[i]; if (o === p) return;
   if (o) { const P = players[o]; P.cells--; regionCnt[o * R + region[i]]--; if (P.cells === 0) P.killer = p; }
   owner[i] = p;
   if (p) { players[p].cells++; regionCnt[p * R + region[i]]++; }
+  const u = buildingAt.get(i);
+  if (u) { if (p) transferUnit(u, p); else removeUnit(u); }
   markDirty(i);
 }
 function dmark(i) { if (!dmarkArr[i]) { dmarkArr[i] = 1; dirty.push(i); } }
 function markDirty(i) { dmark(i); const x = i % W; if (x > 0) dmark(i - 1); if (x < W - 1) dmark(i + 1); if (i >= W) dmark(i - W); if (i < N - W) dmark(i + W); }
-
-function placeSpawn(pid, cx, cy) {
-  let got = 0; const rad = 4;
+function placeSpawn(pid, cx, cy, rad) {
+  let got = 0;
   for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
     if (dx * dx + dy * dy > rad * rad + 1) continue;
     const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
@@ -352,24 +460,77 @@ function placeSpawn(pid, cx, cy) {
   return got;
 }
 function clearPlayer(pid) { for (let i = 0; i < N; i++) if (owner[i] === pid) setOwner(i, 0); }
-function spawnBots() {
-  let minD = 18;
+function spawnAll(skipHuman) {
+  let minD = 16;
   for (const p of players) {
-    if (!p || !p.bot) continue;
-    for (let tries = 0; ; tries++) {
-      if (tries > 0 && tries % 300 === 0) minD = Math.max(5, minD - 3);
+    if (!p || (skipHuman && p.type === 'human')) continue;
+    const rad = p.type === 'tribe' ? 2 : 3;
+    for (let tries = 0; tries < 4000; tries++) {
+      if (tries > 0 && tries % 250 === 0) minD = Math.max(4, minD - 2);
       const i = Math.random() * N | 0; if (!terr[i] || owner[i]) continue;
       const x = i % W, y = i / W | 0; let ok = true;
       for (const q of players) if (q && q !== p && q.cells && Math.hypot(q.lx - x, q.ly - y) < minD) { ok = false; break; }
       if (!ok) continue;
-      if (placeSpawn(p.id, x, y) >= 10) { p.lx = x; p.ly = y; break; }
+      if (placeSpawn(p.id, x, y, rad) >= 5) { p.lx = x; p.ly = y; break; }
       clearPlayer(p.id);
-      if (tries > 3000) break;
     }
+    if (!p.cells) p.alive = false;
   }
 }
 
-/* ============================================================ simulation */
+/* ================================================================ units */
+let uid = 1;
+function createUnit(pid, type, cell, extra) {
+  const u = Object.assign({ id: uid++, type, owner: pid, cell, x: cell % W, y: cell / W | 0, left: UT[type].time || 0, cd: 0, hp: 1000, dead: false }, extra || {});
+  units.push(u); players[pid].cnt[type]++;
+  if (UT[type].s) buildingAt.set(cell, u);
+  return u;
+}
+function removeUnit(u) {
+  if (u.dead) return; u.dead = true; players[u.owner].cnt[u.type]--;
+  if (UT[u.type].s && buildingAt.get(u.cell) === u) buildingAt.delete(u.cell);
+}
+function transferUnit(u, p) { players[u.owner].cnt[u.type]--; u.owner = p; players[p].cnt[u.type]++; }
+function costOf(p, type) { return UT[type].cost(p.cnt[type] || 0); }
+function validBuildCell(pid, type, i) {
+  if (i < 0 || i >= N || !terr[i] || owner[i] !== pid) return false;
+  if (type === 'port' && !isCoast(i)) return false;
+  const x = i % W, y = i / W | 0;
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+    if (buildingAt.has(yy * W + xx)) return false;
+  }
+  return true;
+}
+function findBuildCell(pid, type, cx, cy, rad) {
+  let best = -1, bd = 1e9;
+  for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
+    const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
+    const d = dx * dx + dy * dy; if (d >= bd) continue;
+    if (validBuildCell(pid, type, y * W + x)) { bd = d; best = y * W + x; }
+  }
+  return best;
+}
+// returns 'ok' or an i18n error key
+function tryBuild(pid, type, cell) {
+  const P = players[pid], cost = costOf(P, type);
+  if (P.gold < cost) return 'noGold';
+  if (UT[type].nuke) return launchNuke(pid, type, cell, cost);
+  if (type === 'warship') {
+    const ports = units.filter(u => !u.dead && u.type === 'port' && u.owner === pid && !u.left);
+    if (!ports.length) return 'needPort';
+    ports.sort((a, b) => dist(a.cell, cell) - dist(b.cell, cell));
+    const w = waterNeighbor(ports[0].cell); if (w < 0) return 'noSpot';
+    P.gold -= cost; createUnit(pid, 'warship', w, { home: ports[0].cell, hp: 1000, tx: -1, fireCd: 0, tgt: null });
+    return 'ok';
+  }
+  const c = findBuildCell(pid, type, cell % W, cell / W | 0, 4);
+  if (c < 0) return type === 'port' ? 'needCoast' : 'noSpot';
+  P.gold -= cost; createUnit(pid, type, c);
+  return 'ok';
+}
+
+/* ================================================================ attacks */
 function rebuildIdx() { attacks = attacks.filter(a => !a.dead); attackIdx.fill(-1); attacks.forEach((a, k) => { attackIdx[a.a * NP + a.t] = k; }); }
 function nb(i, n, o) {
   if (!terr[n]) return; const p = owner[n]; if (p === o) return;
@@ -387,204 +548,548 @@ function scan() {
   }
 }
 function endAttack(at) { const A = players[at.a]; if (A.alive) A.troops += at.troops; at.troops = 0; at.dead = true; }
+let defPosts = [];
+function defended(T, i) {
+  const x = i % W, y = i / W | 0;
+  for (const u of defPosts) if (u.owner === T && (u.x - x) ** 2 + (u.y - y) ** 2 <= DEF_R * DEF_R) return true;
+  return false;
+}
+// per-cell outcome of an attack: [attacker loss, defender loss, share of the tick's budget]
+function tileOutcome(A, T, i, atk, border) {
+  let { mag, cost } = TERRAIN[terr[i]];
+  if (T && defended(T.id, i)) { mag *= 5; cost *= 3; }
+  if (fallout[i]) { const f = 1 + fallout[i] / 255 * 2; mag *= f; cost *= f; }
+  if (!T) return [TS * mag / (A.type === 'tribe' ? 10 : 5), 0, clamp(2000 * cost / Math.max(1, atk), 5, 100) / (border * 2)];
+  if (T.type === 'tribe' && A.type !== 'tribe') mag *= 0.7;
+  const tr = isTraitor(T), ratio = T.troops / Math.max(1, atk), dens = T.troops / (T.cells * TS);
+  const loss = TS * mag * (tr ? 0.5 : 1) * clamp(ratio, 0.6, 2) * (0.463 + 0.0039 * dens);
+  const frac = clamp(ratio, 0.82, 7.5) * Math.max(1, ratio / 20) / 8.55 * cost * (tr ? 0.8 : 1) / border;
+  return [loss, T.troops / T.cells, frac];
+}
 function processAttacks() {
   let changed = false;
   for (const at of attacks) {
     if (at.dead) continue;
     const A = players[at.a], T = at.t ? players[at.t] : null;
-    if (!A.alive || (T && !T.alive)) { endAttack(at); changed = true; continue; }
+    if (!A.alive || (T && !T.alive) || allied(at.a, at.t)) { endAttack(at); changed = true; continue; }
     const c = at.cands; if (!c.length) { endAttack(at); changed = true; continue; }
-    let k = Math.max(1, Math.ceil(c.length * (T ? 0.08 : 0.13))), len = c.length;
-    while (k-- > 0 && len > 0) {
+    const border = c.length; let budget = SPEED, len = c.length;
+    while (budget > 0 && len > 0) {
       const j = Math.random() * len | 0, i = c[j]; c[j] = c[--len];
       if (owner[i] !== at.t) continue;
-      const tr = terr[i];
-      if ((tr === 3 && Math.random() < 0.5) || (tr === 2 && Math.random() < 0.25)) continue;
-      let cost, dens = 0;
-      if (T) { dens = T.troops / Math.max(1, T.cells); cost = TERR_COST[tr] * ENEMY_BASE + dens * DEF_MULT; }
-      else cost = TERR_COST[tr] * NEUTRAL_COST;
-      if (at.troops < cost) { endAttack(at); changed = true; break; }
-      at.troops -= cost;
-      if (T) T.troops = Math.max(0, T.troops - dens * DEF_LOSS);
+      const [loss, dloss, frac] = tileOutcome(A, T, i, at.troops, border);
+      if (at.troops < loss) { endAttack(at); changed = true; break; }
+      at.troops -= loss; budget -= frac;
+      if (T) T.troops = Math.max(0, T.troops - dloss);
       setOwner(i, at.a);
     }
   }
   if (changed) rebuildIdx();
 }
 function launchAttack(a, tg, troops) {
-  const A = players[a]; troops = Math.min(troops, A.troops); if (troops < 1) return false;
+  const A = players[a]; troops = Math.min(troops, A.troops); if (troops < 1 || allied(a, tg) || a === tg) return false;
+  if (tg && gameTime < playStart + IMMUNE_S) return false;
   A.troops -= troops;
   if (tg) {
     const ci = attackIdx[tg * NP + a];
-    if (ci >= 0) {    // armies meet head-on and cancel out
-      const ca = attacks[ci], m = Math.min(ca.troops, troops);
-      ca.troops -= m; troops -= m; if (ca.troops < 1) ca.dead = true;
-    }
+    if (ci >= 0) { const ca = attacks[ci], m = Math.min(ca.troops, troops); ca.troops -= m; troops -= m; if (ca.troops < 1) ca.dead = true; }
+    addRel(tg, a, -0.08);
+    const T = players[tg]; if (T.type === 'nation') T.target = a;
+    if (!demo && tg === me && phase === 'play' && (alertAt[a] || -99) < gameTime - 25) { alertAt[a] = gameTime; logEvent(t('underAttack', A.name), 'bad'); vib(20); }
+    if (a === me && T.type === 'nation' && Math.random() < 0.25) emote(tg, Math.random() < 0.5 ? '😡' : '💀');
   }
   if (troops >= 1) {
     const ei = attackIdx[a * NP + tg];
-    if (ei >= 0 && !attacks[ei].dead) attacks[ei].troops += troops;
-    else attacks.push({ a, t: tg, troops, cands: [], dead: false });
-    if (!demo && tg === me && a !== me && phase === 'play' && (alertAt[a] || -99) < gameTime - 20) {
-      alertAt[a] = gameTime; toast(t('underAttack', players[a].name), 'bad'); vib(25);
-    }
+    if (ei >= 0 && !attacks[ei].dead) attacks[ei].troops += troops; else attacks.push({ a, t: tg, troops, cands: [], dead: false });
   }
   rebuildIdx();
   return true;
 }
 function retreat(at) { if (at.dead) return; players[at.a].troops += at.troops * 0.75; at.troops = 0; at.dead = true; rebuildIdx(); }
 
-function isCoast(i) {
-  const x = i % W;
-  return (x > 0 && !terr[i - 1]) || (x < W - 1 && !terr[i + 1]) || (i >= W && !terr[i - W]) || (i < N - W && !terr[i + W]);
-}
-function findLanding(pid, cx, cy) {
-  let best = -1, bd = 1e9; const rad = 9;
-  for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
-    const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
-    const i = y * W + x; if (!terr[i] || owner[i] === pid || !isCoast(i)) continue;
-    const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; }
-  }
-  return best;
-}
+/* ================================================================ water paths */
 const DIRS8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
-function seaPath(pid, L) {
+function waterBFS(sources, isGoal) {
   const prev = prevArr, q = queueArr; prev.fill(-2);
   let h = 0, tl = 0;
-  for (let i = 0; i < N; i++) {
-    if (owner[i] !== pid || !terr[i]) continue;
-    const x = i % W;
-    const tryW = n => { if (!terr[n] && prev[n] === -2) { prev[n] = -1; q[tl++] = n; } };
-    if (x > 0) tryW(i - 1); if (x < W - 1) tryW(i + 1); if (i >= W) tryW(i - W); if (i < N - W) tryW(i + W);
-  }
-  const lx = L % W, ly = L / W | 0;
+  for (const s of sources) if (prev[s] === -2) { prev[s] = -1; q[tl++] = s; }
   while (h < tl) {
-    const c = q[h++], cx = c % W, cy = c / W | 0;
-    if (Math.abs(cx - lx) + Math.abs(cy - ly) === 1) {
-      const path = [L]; let k = c; while (k >= 0) { path.push(k); k = prev[k]; }
-      return path.reverse();
-    }
+    const c = q[h++];
+    if (isGoal(c)) { const path = []; let k = c; while (k >= 0) { path.push(k); k = prev[k]; } return path.reverse(); }
+    const cx = c % W, cy = c / W | 0;
     for (const [dx, dy] of DIRS8) {
       const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
       const n = y * W + x; if (terr[n] || prev[n] !== -2) continue;
-      if (dx && dy && (terr[cy * W + x] && terr[y * W + cx])) continue;   // no squeezing between two land corners
+      if (dx && dy && (terr[cy * W + x] && terr[y * W + cx])) continue;
       prev[n] = c; q[tl++] = n;
     }
   }
   return null;
 }
+function findLanding(pid, cx, cy) {
+  let best = -1, bd = 1e9; const rad = 9;
+  for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
+    const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
+    const i = y * W + x; if (!terr[i] || owner[i] === pid || allied(pid, owner[i]) || !isCoast(i)) continue;
+    const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
 function launchBoat(pid, i, troops) {
   const P = players[pid];
   if (boats.filter(b => b.pid === pid).length >= MAX_BOATS) return 'boatMax';
   if (troops < 1) return 'notEnough';
+  if (owner[i] && gameTime < playStart + IMMUNE_S) return 'immune';
   const L = findLanding(pid, i % W, i / W | 0); if (L < 0) return 'boatNo';
-  const path = seaPath(pid, L); if (!path) return 'boatNo';
+  const src = [];
+  for (let k = 0; k < N; k++) if (owner[k] === pid && isCoast(k)) { const x = k % W; for (const n of [k - W, k + W, x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1]) if (n >= 0 && n < N && !terr[n]) src.push(n); }
+  const lx = L % W, ly = L / W | 0;
+  const path = waterBFS(src, c => Math.abs(c % W - lx) + Math.abs((c / W | 0) - ly) === 1);
+  if (!path) return 'boatNo';
+  path.push(L);
   troops = Math.min(troops, P.troops); P.troops -= troops;
-  boats.push({ pid, troops, path, pos: 0, L });
+  boats.push({ pid, troops, path, pos: 0, L, dead: false });
   return 'ok';
-}
-function moveBoats() {
-  for (const b of boats) {
-    b.pos += BOAT_SPEED;
-    if (b.pos >= b.path.length - 1) { b.done = true; landBoat(b); }
-  }
-  if (boats.some(b => b.done)) boats = boats.filter(b => !b.done);
 }
 function landBoat(b) {
   const P = players[b.pid]; if (!P.alive) return;
   const L = b.L, o = owner[L];
-  if (o === b.pid) { P.troops += b.troops; return; }
+  if (o === b.pid || allied(b.pid, o)) { P.troops += b.troops; return; }
   const T = o ? players[o] : null;
-  const cost = T ? TERR_COST[terr[L]] * ENEMY_BASE + T.troops / Math.max(1, T.cells) * DEF_MULT : TERR_COST[terr[L]] * NEUTRAL_COST;
-  if (b.troops <= cost) { if (b.pid === me && !demo) toast(t('boatLost'), 'bad'); return; }
-  b.troops -= cost; setOwner(L, b.pid);
+  const [loss, dloss] = tileOutcome(P, T, L, b.troops, 1);
+  if (b.troops <= loss) { if (b.pid === me && !demo) toast(t('boatLost'), 'bad'); return; }
+  b.troops -= loss; if (T) T.troops = Math.max(0, T.troops - dloss);
+  setOwner(L, b.pid);
   const ei = attackIdx[b.pid * NP + o];
   if (ei >= 0) attacks[ei].troops += b.troops; else { attacks.push({ a: b.pid, t: o, troops: b.troops, cands: [], dead: false }); rebuildIdx(); }
 }
-function income() {
-  for (const p of players) {
-    if (!p || !p.alive) continue;
-    const mx = maxTroops(p);
-    const g = (p.cells * LAND_INC + BASE_INC + p.troops * INTEREST * Math.max(0, 1 - p.troops / mx)) * p.mult;
-    p.troops += g * TICK;
-    if (p.troops > mx) p.troops -= (p.troops - mx) * 0.05;
+
+/* ================================================================ trade & ships */
+function tradeGold(len) { const d = len * 2.8; return (60000 / (1 + Math.exp(-0.03 * (d - 150))) + 50 * d) * 0.45; }
+function atWar(a, b) { return attackIdx[a * NP + b] >= 0 || attackIdx[b * NP + a] >= 0; }
+function spawnTrades() {
+  if (trades.length >= 60) return;
+  const ports = units.filter(u => !u.dead && u.type === 'port' && !u.left);
+  if (ports.length < 2) return;
+  let searches = 0;   // new sea routes are costly to find, so cap them per check
+  for (const p of ports) {
+    if (Math.random() > 1 / 70) continue;    // checked every 3 ticks: about one ship per port every 21 s
+    const others = ports.filter(q => q.owner !== p.owner && !atWar(p.owner, q.owner));
+    if (!others.length) continue;
+    const pick = others.find(q => allied(q.owner, p.owner) && Math.random() < 0.5) || others[Math.random() * others.length | 0];
+    const key = p.cell * N + pick.cell;
+    let path = tradeCache.get(key);
+    if (path === undefined) {
+      if (++searches > 2) continue;
+      const s = waterNeighbor(p.cell), g = waterNeighbor(pick.cell);
+      path = s >= 0 && g >= 0 ? waterBFS([s], c => c === g) : null;
+      tradeCache.set(key, path);
+    }
+    if (!path || path.length < 8) continue;
+    trades.push({ owner: p.owner, src: p, dst: pick, path, pos: 0, dead: false });
   }
 }
-function growthRate(p) { const mx = maxTroops(p); return (p.cells * LAND_INC + BASE_INC + p.troops * INTEREST * Math.max(0, 1 - p.troops / mx)) * p.mult; }
-function checkDeaths() {
-  let changed = false;
-  for (const p of players) {
-    if (!p || !p.alive || p.cells > 0) continue;
-    p.alive = false; p.troops = 0; changed = true;
-    for (const at of attacks) { if (at.a === p.id) at.dead = true; else if (at.t === p.id) endAttack(at); }
-    boats = boats.filter(b => b.pid !== p.id);
-    if (demo) continue;
-    if (p.id === me) continue;
-    if (p.killer === me) { stats.kills++; toast(t('youElim', p.name), 'good'); vib(40); }
-    else toast(t('elim', p.name));
-  }
-  if (changed) rebuildIdx();
-}
-function botThink(p) {
-  const D = DIFF[demo ? 'n' : settings.diff];
-  p.next = gameTime + rand(D.think[0], D.think[1]);
-  const mx = maxTroops(p), tr = p.troops, fill = tr / mx, base = p.id * NP;
-  const hasNeutral = adj[base] > 0;
-  let best = null, bestScore = 1e18;
-  for (const q of players) {
-    if (!q || !q.alive || q.id === p.id || !adj[base + q.id]) continue;
-    const s = (q.troops + q.cells * 0.5) * (q.id === me && !demo ? D.human : 1);
-    if (s < bestScore) { bestScore = s; best = q; }
-  }
-  if (hasNeutral) {
-    // grab wilderness first; only pick on a much weaker neighbour once the opening is over
-    if (best && gameTime > 45 && tr > best.troops * D.aggr * 3 + 100 && Math.random() < 0.2) { launchAttack(p.id, best.id, tr * rand(D.frac[0], D.frac[1])); return; }
-    if (fill > D.minFill || (fill > 0.12 && Math.random() < 0.3)) launchAttack(p.id, 0, tr * rand(D.frac[0], D.frac[1]));
-    return;
-  }
-  if (best) {
-    const send = tr * rand(D.frac[0], D.frac[1]) * 1.2;
-    if (send > best.troops * D.aggr + 60 || fill > 0.93) { launchAttack(p.id, best.id, Math.min(tr * 0.8, send)); return; }
-  }
-  if ((!hasNeutral && !best && fill > 0.4) || (fill > 0.85 && Math.random() < 0.25)) {
-    if (gameTime < p.boatCd) return;
-    p.boatCd = gameTime + rand(8, 16);
-    for (let k = 0; k < 40; k++) {
-      const i = Math.random() * N | 0; if (!terr[i] || owner[i] === p.id || !isCoast(i)) continue;
-      if (regionCnt[p.id * R + region[i]] > 0 && (hasNeutral || best)) continue;
-      if (launchBoat(p.id, i, tr * 0.45) === 'ok') return;
-      break;
+function moveShips() {
+  for (const b of boats) { if (b.dead) continue; b.pos += 1.3; if (b.pos >= b.path.length - 1) { b.dead = true; landBoat(b); } }
+  for (const s of trades) {
+    if (s.dead) continue;
+    s.pos += 1.0;
+    if (s.pos >= s.path.length - 1) {
+      s.dead = true;
+      if (s.src.dead || s.dst.dead) continue;
+      const g = tradeGold(s.path.length);
+      const A = players[s.src.owner], B = players[s.dst.owner];
+      if (A.alive) A.gold += g; if (B.alive) B.gold += g;
+      if (!demo && (A.id === me || B.id === me)) logEvent(t('trade', fmt(g)), 'gold', null, 4);
     }
   }
+  for (const n of nukes) if (!n.dead) stepNuke(n);
+  for (const u of units) if (u.type === 'warship' && !u.dead) stepWarship(u);
+  boats = boats.filter(b => !b.dead); trades = trades.filter(s => !s.dead); nukes = nukes.filter(n => !n.dead);
 }
+function shipPos(s) { return s.path[Math.min(s.path.length - 1, Math.floor(s.pos))]; }
+function stepWarship(u) {
+  u.fireCd--;
+  const P = players[u.owner];
+  if (tickN % 3 === 0) {
+    let best = null, bd = 15 * 15;
+    const consider = (o, ow, kind, c) => {
+      if (ow === u.owner || allied(ow, u.owner)) return;
+      const d = (c % W - u.x) ** 2 + ((c / W | 0) - u.y) ** 2; if (d < bd) { bd = d; best = { o, kind }; }
+    };
+    for (const b of boats) consider(b, b.pid, 'b', shipPos(b));
+    // trade ships are only raided from realms we are fighting
+    for (const s of trades) if (atWar(u.owner, s.owner) || (players[s.owner].target === u.owner)) consider(s, s.owner, 's', shipPos(s));
+    for (const w of units) if (w.type === 'warship' && !w.dead && w !== u && (atWar(u.owner, w.owner) || P.type === 'human' || players[w.owner].type === 'human')) consider(w, w.owner, 'w', w.cell);
+    u.tgt = best;
+  }
+  const tg = u.tgt;
+  if (tg && !tg.o.dead) {
+    const c = tg.kind === 'w' ? tg.o.cell : shipPos(tg.o), d = Math.hypot(c % W - u.x, (c / W | 0) - u.y);
+    if (tg.kind === 's' && d < 3) {
+      tg.o.dead = true; const g = tradeGold(tg.o.path.length); P.gold += g;
+      if (!demo && u.owner === me) logEvent(t('capTrade', fmt(g)), 'gold');
+      if (!demo && tg.o.owner === me) logEvent(t('lostTrade', P.name), 'bad');
+      u.tgt = null;
+    } else if (tg.kind !== 's' && d < 8 && u.fireCd <= 0) {
+      u.fireCd = tg.kind === 'b' ? 6 : 15;
+      fx.push({ k: 'shell', x0: u.x, y0: u.y, x1: c % W, y1: c / W | 0, t: performance.now() });
+      if (tg.kind === 'b') { tg.o.dead = true; if (!demo && tg.o.pid === me) toast(t('sunk'), 'bad'); }
+      else { tg.o.hp -= 250; if (tg.o.hp <= 0) { removeUnit(tg.o); boom(tg.o.cell, 2); } }
+    }
+    if (d > 2) moveToward(u, c);
+  } else {
+    if (u.tx < 0 || u.cell === u.tx || Math.random() < 0.005) {
+      u.tx = -1;
+      for (let k = 0; k < 20; k++) { const x = clamp((u.home % W) + (Math.random() * 50 - 25 | 0), 0, W - 1), y = clamp((u.home / W | 0) + (Math.random() * 50 - 25 | 0), 0, H - 1); if (!terr[y * W + x]) { u.tx = y * W + x; break; } }
+    }
+    if (u.tx >= 0 && tickN % 2 === 0) moveToward(u, u.tx);
+  }
+  if (u.hp < 1000 && tickN % 10 === 0) u.hp = Math.min(1000, u.hp + 5);
+}
+function moveToward(u, goal) {
+  const gx = goal % W, gy = goal / W | 0; let best = -1, bd = (u.x - gx) ** 2 + (u.y - gy) ** 2;
+  for (const [dx, dy] of DIRS8) {
+    const x = u.x + dx, y = u.y + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
+    const n = y * W + x; if (terr[n]) continue;
+    const d = (x - gx) ** 2 + (y - gy) ** 2 + Math.random() * 0.3; if (d < bd) { bd = d; best = n; }
+  }
+  if (best >= 0) { u.cell = best; u.x = best % W; u.y = best / W | 0; } else u.tx = -1;
+}
+
+/* ================================================================ nukes */
+function launchNuke(pid, type, target, cost) {
+  const P = players[pid];
+  const silos = units.filter(u => !u.dead && u.type === 'silo' && u.owner === pid && !u.left);
+  if (!silos.length) return 'needSilo';
+  const ready = silos.filter(s => s.cd <= 0).sort((a, b) => dist(a.cell, target) - dist(b.cell, target));
+  if (!ready.length) return 'siloCd';
+  const s = ready[0]; s.cd = SILO_CD; P.gold -= cost;
+  const d = dist(s.cell, target);
+  nukes.push({ owner: pid, type, sx: s.x, sy: s.y, tx: target % W, ty: target / W | 0, t: 0, dur: Math.max(18, d / 3), dead: false });
+  const victim = owner[target];
+  if (victim === me && !demo && pid !== me) { logEvent(t('nukeIn', P.name), 'bad'); vib(60); }
+  if (victim && victim !== pid) { addRel(victim, pid, -0.5); if (players[victim].type === 'nation') players[victim].target = pid; }
+  sfx('launch');
+  return 'ok';
+}
+function stepNuke(n) {
+  n.t++;
+  const k = n.t / n.dur, x = mix(n.sx, n.tx, k), y = mix(n.sy, n.ty, k);
+  if (k > 0.5) {
+    const v = owner[n.ty * W + n.tx];
+    for (const s of units) {
+      if (s.dead || s.type !== 'sam' || s.left || s.cd > 0 || s.owner === n.owner || allied(s.owner, n.owner)) continue;
+      if ((s.x - x) ** 2 + (s.y - y) ** 2 > SAM_R * SAM_R) continue;
+      // a SAM covers warheads coming down on its owner, its allies, or anywhere within its range
+      if (v !== s.owner && !allied(v, s.owner) && Math.hypot(n.tx - s.x, n.ty - s.y) > SAM_R) continue;
+      s.cd = SAM_CD; n.dead = true;
+      fx.push({ k: 'sam', x0: s.x, y0: s.y, x1: x, y1: y, t: performance.now() });
+      fx.push({ k: 'boom', x, y, r: 3, t: performance.now() });
+      if (!demo && (s.owner === me || n.owner === me || v === me)) toast(t('intercepted'), s.owner === me || v === me ? 'good' : 'bad');
+      return;
+    }
+  }
+  if (n.t >= n.dur) { n.dead = true; detonate(n); }
+}
+function detonate(n) {
+  const { r1, r2 } = UT[n.type], lost = new Map();
+  const pre = new Map(); for (const p of players) if (p) pre.set(p.id, p.cells);
+  for (let dy = -r2; dy <= r2; dy++) for (let dx = -r2; dx <= r2; dx++) {
+    const d2 = dx * dx + dy * dy; if (d2 > r2 * r2) continue;
+    const x = n.tx + dx, y = n.ty + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
+    const i = y * W + x; if (!terr[i]) continue;
+    if (d2 <= r1 * r1 || Math.random() < 0.5) {
+      const o = owner[i];
+      if (o) { lost.set(o, (lost.get(o) || 0) + 1); setOwner(i, 0); }
+      if (!fallout[i]) falloutCells.push(i);
+      fallout[i] = 255; markDirty(i);
+    }
+  }
+  for (const u of units) if (!u.dead && (u.x - n.tx) ** 2 + (u.y - n.ty) ** 2 <= r2 * r2) removeUnit(u);
+  for (const b of boats) if (Math.hypot(cx_(shipPos(b)) - n.tx, cy_(shipPos(b)) - n.ty) <= r2) b.dead = true;
+  for (const s of trades) if (Math.hypot(cx_(shipPos(s)) - n.tx, cy_(shipPos(s)) - n.ty) <= r2) s.dead = true;
+  for (const [pid, l] of lost) {
+    const P = players[pid], before = Math.max(1, pre.get(pid));
+    P.troops = Math.max(0, P.troops - Math.min(P.troops, 5 * P.troops / before * l));
+    if (pid !== n.owner && allied(pid, n.owner) && l * TS >= (n.type === 'hydro' ? 1000 : 150)) betray(n.owner, pid);
+    if (P.type === 'nation' && pid !== n.owner) { P.target = n.owner; if (Math.random() < 0.6) emote(pid, '😭'); }
+  }
+  boom(n.ty * W + n.tx, r2);
+  if (!demo && n.owner === me) vib(30);
+}
+function boom(cell, r) {
+  fx.push({ k: 'boom', x: cell % W, y: cell / W | 0, r, t: performance.now() });
+  if (r > 6) { shake = Math.min(14, r * 0.6); sfx('boom'); }
+}
+
+/* ================================================================ diplomacy */
+function makeAlliance(a, b) {
+  const until = gameTime + ALLY_S; players[a].allies.set(b, until); players[b].allies.set(a, until);
+  players[a].pend.delete(b); players[b].pend.delete(a);
+  for (const at of attacks) if ((at.a === a && at.t === b) || (at.a === b && at.t === a)) endAttack(at);
+  rebuildIdx(); addRel(a, b, 0.3); addRel(b, a, 0.3);
+  if (players[a].target === b) players[a].target = 0; if (players[b].target === a) players[b].target = 0;
+  if (!demo && (a === me || b === me)) logEvent(t('allied', players[a === me ? b : a].name), 'ally');
+}
+function betray(a, b) {
+  players[a].allies.delete(b); players[b].allies.delete(a);
+  players[a].traitorUntil = gameTime + TRAITOR_S; addRel(b, a, -1);
+  if (players[b].type === 'nation') players[b].target = a;
+  if (!demo && b === me) logEvent(t('betrayed', players[a].name), 'bad');
+  if (!demo && a === me) logEvent(t('youBetray', players[b].name), 'bad');
+}
+function requestAlliance(a, b) {
+  const A = players[a], B = players[b];
+  if (!A.alive || !B.alive || allied(a, b) || A.type === 'tribe' || B.type === 'tribe') return;
+  if (B.type === 'human') {
+    if (B.pend.has(a) || demo || phase !== 'play') return;
+    B.pend.set(a, gameTime + 20);
+    logEvent(t('allyReq', A.name), 'ally', [[t('accept'), () => { if (B.pend.has(a) && A.alive) makeAlliance(a, b); }, 'y'], [t('reject'), () => { B.pend.delete(a); addRel(a, b, -0.15); }]], 20);
+    return;
+  }
+  const D = DIFF[demo ? 'm' : settings.diff];
+  const ch = D.accept + relOf(b, a) * 0.5 + (A.troops > B.troops ? 0.15 : -0.1) - (B.target === a ? 0.5 : 0) - (isTraitor(A) ? 0.4 : 0);
+  if (Math.random() < ch) { makeAlliance(a, b); if (Math.random() < 0.5) emote(b, '🤝'); }
+  else { addRel(b, a, -0.05); if (a === me && !demo) logEvent(t('allyNo', B.name), 'bad'); }
+}
+function donate(a, b, kind, amount) {
+  const A = players[a], B = players[b]; if (!B.alive) return;
+  if (kind === 't') { amount = Math.min(A.troops, amount); A.troops -= amount; B.troops += amount; }
+  else { amount = Math.min(A.gold, amount); A.gold -= amount; B.gold += amount; }
+  addRel(b, a, kind === 't' ? 0.25 : 0.2);
+  if (a === me) toast(t(kind === 't' ? 'sentT' : 'sentG', fmt(amount), B.name), 'good');
+}
+function emote(pid, e) { const p = players[pid]; if (p && p.alive) { p.emoji = e; p.emojiUntil = performance.now() + 3500; needRender = true; } }
+function sendEmoji(from, to, e) {
+  emote(from, e);
+  if (e === '👋' || e === '🤝' || e === '😀') addRel(to, from, 0.04);
+  if (e === '😡' || e === '💀') addRel(to, from, -0.06);
+  const T = players[to];
+  if (T.type === 'nation' && Math.random() < 0.6) setTimeout(() => emote(to, relOf(to, from) > 0 ? ['👋', '😀', '🤝'][Math.random() * 3 | 0] : ['😡', '💀', '🔥'][Math.random() * 3 | 0]), 800 + Math.random() * 1200);
+}
+function diplomacyTick() {
+  for (const p of players) {
+    if (!p || !p.alive) continue;
+    for (const [q, until] of p.allies) {
+      if (until > gameTime) continue;
+      p.allies.delete(q); players[q].allies.delete(p.id);
+      if (!demo && (p.id === me || q === me)) logEvent(t('allyEnd', players[p.id === me ? q : p.id].name), 'ally');
+      if (p.type === 'nation' && players[q].type === 'nation' && !endgame() && Math.random() < 0.6) makeAlliance(p.id, q);   // AI pairs often renew
+    }
+    for (const [q, until] of p.pend) if (until < gameTime) p.pend.delete(q);
+  }
+}
+
+/* ================================================================ annexation of surrounded pockets */
+function annexPockets() {
+  const comp = compArr; comp.fill(-1);
+  const q = queueArr; let nComp = 0;
+  const best = new Map(), info = [];
+  for (let s = 0; s < N; s++) {
+    const o = owner[s]; if (!o || comp[s] >= 0) continue;
+    let h = 0, tl = 0; q[tl++] = s; comp[s] = nComp;
+    let nbOwner = -1, open = false;
+    while (h < tl) {
+      const c = q[h++], x = c % W;
+      for (let k = 0; k < 4; k++) {
+        const n = k === 0 ? c - W : k === 1 ? c + W : k === 2 ? (x > 0 ? c - 1 : -1) : (x < W - 1 ? c + 1 : -1);
+        if (n < 0 || n >= N || !terr[n]) { open = true; continue; }
+        const p = owner[n];
+        if (p === o) { if (comp[n] < 0) { comp[n] = nComp; q[tl++] = n; } continue; }
+        if (!p) { open = true; continue; }
+        if (nbOwner === -1) nbOwner = p; else if (nbOwner !== p) open = true;
+      }
+    }
+    info.push({ o, size: tl, nbOwner, open });
+    const b = best.get(o); if (!b || b.size < tl) best.set(o, { size: tl, id: nComp });
+    nComp++;
+  }
+  const to = new Int32Array(nComp); let any = false;
+  for (let k = 0; k < info.length; k++) {
+    const c = info[k]; if (c.open || c.nbOwner <= 0 || best.get(c.o).id === k || allied(c.o, c.nbOwner)) continue;
+    const P = players[c.o];
+    P.troops -= P.troops * c.size / Math.max(1, P.cells);
+    to[k] = c.nbOwner; any = true;
+    if (!demo && c.nbOwner === me && c.size > 15) toast(t('annex', players[c.nbOwner].name), 'good');
+  }
+  if (any) for (let i = 0; i < N; i++) { const k = comp[i]; if (k >= 0 && to[k]) setOwner(i, to[k]); }
+}
+
+/* ================================================================ AI */
+function sampleOwned(p, n, pred) {
+  const out = [], r = Math.max(4, Math.sqrt(p.cells) * 0.9);
+  for (let k = 0; k < n * 8 && out.length < n; k++) {
+    const x = Math.round(p.lx + rand(-r, r)), y = Math.round(p.ly + rand(-r, r)); if (x < 0 || y < 0 || x >= W || y >= H) continue;
+    const i = y * W + x; if (owner[i] === p.id && (!pred || pred(i))) out.push(i);
+  }
+  return out;
+}
+function nearEnemy(i, enemyIds) {
+  const x = i % W, y = i / W | 0;
+  for (let k = 0; k < 12; k++) { const xx = x + (Math.random() * 13 - 6 | 0), yy = y + (Math.random() * 13 - 6 | 0); if (xx >= 0 && yy >= 0 && xx < W && yy < H && enemyIds.has(owner[yy * W + xx])) return true; }
+  return false;
+}
+function neighbours(p) {
+  const out = [], base = p.id * NP;
+  for (const q of players) if (q && q.alive && q.id !== p.id && adj[base + q.id] > 0) out.push(q);
+  return out;
+}
+function aiThink(p) {
+  const D = DIFF[demo ? 'm' : settings.diff];
+  p.next = gameTime + (p.type === 'tribe' ? rand(1.5, 3) : rand(D.think[0], D.think[1]));
+  const mx = maxTroops(p), tr = p.troops, fill = tr / mx, base = p.id * NP;
+  const hasNeutral = adj[base] > 0, nbs = neighbours(p).filter(q => !allied(p.id, q.id));
+  const immune = gameTime < playStart + IMMUNE_S;
+  if (p.type === 'tribe') {
+    if (hasNeutral && fill > 0.3) { launchAttack(p.id, 0, tr * 0.2); return; }
+    if (!immune) { const w = nbs.filter(q => q.troops < tr * 0.6).sort((a, b) => a.troops - b.troops)[0]; if (w && fill > 0.5) launchAttack(p.id, w.id, tr * 0.25); }
+    return;
+  }
+  if (Math.random() < 0.5) aiBuild(p, D);
+  if (Math.random() < 0.08) aiDiplomacy(p);
+  if (!immune && p.done.silo && gameTime > p.nukeCd && Math.random() < D.nuke * 0.25) aiNuke(p, D);
+  let tgt = null;
+  if (p.target && players[p.target].alive && adj[base + p.target] && !allied(p.id, p.target)) tgt = players[p.target];
+  if (hasNeutral && fill > 0.25 && Math.random() < 0.85) { launchAttack(p.id, 0, tr * rand(D.frac[0], D.frac[1]) * 1.2); if (!tgt) return; }
+  if (immune) return;
+  let best = tgt, bestScore = 1e18;
+  if (!best) for (const q of nbs) {
+    const s = q.troops * (q.type === 'tribe' ? 0.4 : 1) * (1 - relOf(p.id, q.id) * 0.4) * (isTraitor(q) ? 0.6 : 1);
+    if (s < bestScore) { bestScore = s; best = q; }
+  }
+  // troops grow fastest around half the cap, so only the surplus above a reserve goes to war
+  if (best && fill > D.atkFill) {
+    const send = Math.min(p.troops - mx * 0.3, p.troops * rand(D.frac[0], D.frac[1]) * 1.3);
+    if (send > best.troops * D.aggr * 0.5 || fill > 0.85 || best === tgt) { launchAttack(p.id, best.id, send); return; }
+  }
+  if ((!hasNeutral && !nbs.length && fill > 0.35) || (fill > 0.85 && Math.random() < 0.3)) {
+    if (gameTime < p.boatCd) return; p.boatCd = gameTime + rand(10, 20);
+    for (let k = 0; k < 60; k++) {
+      const i = Math.random() * N | 0; if (!terr[i] || owner[i] === p.id || allied(p.id, owner[i]) || !isCoast(i)) continue;
+      if (regionCnt[p.id * R + region[i]] > 0 && (hasNeutral || nbs.length)) continue;
+      if (launchBoat(p.id, i, p.troops * 0.3) === 'ok') return; break;
+    }
+  }
+  // betrayal: a weak ally is the only thing left to eat
+  if (!hasNeutral && !best && fill > 0.8 && Math.random() < 0.05) {
+    const a = neighbours(p).find(q => allied(p.id, q.id) && q.troops < tr * 0.3);
+    if (a) { betray(p.id, a.id); launchAttack(p.id, a.id, p.troops * 0.5); }
+  }
+}
+function aiBuild(p, D) {
+  if (Math.random() > D.build) return;
+  const want = [];
+  if (p.cnt.city < 1 + p.cells / 500) want.push('city');
+  const coastal = sampleOwned(p, 3, i => isCoast(i));
+  if (coastal.length && p.cnt.port < 1 + p.cells / 1200) want.push('port');
+  const threat = neighbours(p).filter(q => !allied(p.id, q.id) && q.type !== 'tribe' && q.troops > p.troops * 0.8);
+  if (threat.length && p.cnt.defense < 1 + p.cells / 1500 && Math.random() < 0.5) want.push('defense');
+  if (!p.cnt.silo && p.gold > 1.1e6 && p.cnt.city >= 3 && D.nuke > 0.2) want.unshift('silo');
+  const enemyNukes = players.some(q => q && q.alive && q.id !== p.id && q.cnt.silo && !allied(p.id, q.id));
+  if (enemyNukes && p.cnt.sam < Math.min(3, p.cnt.city) && p.gold > 1.6e6) want.push('sam');
+  if (p.done.port && p.cnt.warship < p.done.port && p.gold > 600e3 && Math.random() < 0.3) want.push('warship');
+  for (const type of want) {
+    if (p.gold < costOf(p, type)) continue;
+    let cells;
+    if (type === 'port') cells = coastal;
+    else if (type === 'defense') { const ids = new Set(threat.map(q => q.id)); cells = sampleOwned(p, 4, i => nearEnemy(i, ids)); }
+    else if (type === 'warship') cells = [p.ly * W + p.lx];
+    else cells = sampleOwned(p, 4, i => !isCoast(i));
+    for (const c of cells) if (tryBuild(p.id, type, c) === 'ok') return;
+  }
+}
+function aiNuke(p, D) {
+  if (!units.some(u => !u.dead && u.type === 'silo' && u.owner === p.id && !u.left && u.cd <= 0)) return;
+  const type = p.gold >= UT.hydro.cost() * 1.5 && Math.random() < 0.4 ? 'hydro' : p.gold >= UT.atom.cost() * 1.1 ? 'atom' : null; if (!type) return;
+  let foe = p.target && players[p.target].alive && !allied(p.id, p.target) ? players[p.target] : null;
+  if (!foe) foe = players.filter(q => q && q.alive && q.id !== p.id && q.type !== 'tribe' && !allied(p.id, q.id)).sort((a, b) => b.cells - a.cells)[0];
+  if (!foe || foe.cells < 300) return;
+  p.nukeCd = gameTime + rand(70, 150) / D.nuke;
+  const tgts = units.filter(u => !u.dead && u.owner === foe.id && (u.type === 'city' || u.type === 'silo' || u.type === 'port'));
+  tryBuild(p.id, type, tgts.length ? tgts[Math.random() * tgts.length | 0].cell : foe.ly * W + foe.lx);
+}
+// with three or fewer realms left nobody wants to share the world
+function endgame() { let n = 0; for (const p of players) if (p && p.alive && p.type !== 'tribe') n++; return n <= 3; }
+function aiDiplomacy(p) {
+  if (isTraitor(p) || endgame()) return;
+  const cands = neighbours(p).filter(q => q.type !== 'tribe' && !allied(p.id, q.id) && q.id !== p.target);
+  if (!cands.length) return;
+  const score = q => q.troops + relOf(p.id, q.id) * 1e5;
+  const q = cands.sort((a, b) => score(b) - score(a))[0];
+  if (q.troops > p.troops * 0.9 || relOf(p.id, q.id) > 0.2) requestAlliance(p.id, q.id);
+}
+
+/* ================================================================ labels */
 function computeLabels() {
   const d = distT;
   for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
     const o = owner[i]; if (!o) { d[i] = 0; continue; }
-    d[i] = (x === 0 || y === 0 || x === W - 1 || y === H - 1 || owner[i - 1] !== o || owner[i + 1] !== o || owner[i - W] !== o || owner[i + W] !== o || !terr[i - 1] || !terr[i + 1] || !terr[i - W] || !terr[i + W]) ? 1 : 9999;
+    d[i] = (x === 0 || y === 0 || x === W - 1 || y === H - 1 || owner[i - 1] !== o || owner[i + 1] !== o || owner[i - W] !== o || owner[i + W] !== o) ? 1 : 9999;
   }
   for (let y = 1; y < H - 1; y++) for (let x = 1, i = y * W + 1; x < W - 1; x++, i++) if (d[i] > 1) d[i] = Math.min(d[i], d[i - 1] + 1, d[i - W] + 1);
   for (let y = H - 2; y > 0; y--) for (let x = W - 2, i = y * W + x; x > 0; x--, i--) if (d[i] > 1) d[i] = Math.min(d[i], d[i + 1] + 1, d[i + W] + 1);
   for (const p of players) if (p) p.ld = 0;
   for (let i = 0; i < N; i++) { const o = owner[i]; if (o && d[i] > players[o].ld) { const p = players[o]; p.ld = d[i]; p.lx = i % W; p.ly = i / W | 0; } }
 }
+
+/* ================================================================ main step */
 function step() {
   tickN++; gameTime += TICK;
+  for (const p of players) if (p) for (const k of BUILD_ORDER) p.done[k] = 0;
+  defPosts = [];
+  for (const u of units) {
+    if (u.dead) continue;
+    if (u.left > 0) { u.left--; if (!u.left && u.owner === me && !demo) toast(t('built', t(u.type)), 'good'); continue; }
+    if (u.cd > 0) u.cd--;
+    players[u.owner].done[u.type]++;
+    if (u.type === 'defense') defPosts.push(u);
+  }
   scan();
   processAttacks();
-  moveBoats();
-  income();
+  moveShips();
+  for (const p of players) {
+    if (!p || !p.alive) continue;
+    p.troops = Math.max(0, p.troops + growthPerTick(p));   // the growth term turns negative above the cap
+    p.gold += goldPerTick(p);
+  }
   checkDeaths();
-  for (const p of players) if (p && p.alive && p.bot && gameTime >= p.next) botThink(p);
+  for (const p of players) if (p && p.alive && p.type !== 'human' && gameTime >= p.next) aiThink(p);
+  if (tickN % 3 === 0) spawnTrades();
   if (tickN % 5 === 0) computeLabels();
-  if (tickN % 10 === 0) checkEnd();
+  if (tickN % 10 === 0) { checkEnd(); diplomacyTick(); decayFallout(); }
+  if (tickN % 20 === 7) annexPockets();
+  if (tickN % 50 === 0) units = units.filter(u => !u.dead);
   needRender = true;
+}
+function decayFallout() {
+  let w = 0;
+  for (const i of falloutCells) { fallout[i] = Math.max(0, fallout[i] - 3); markDirty(i); if (fallout[i]) falloutCells[w++] = i; }
+  falloutCells.length = w;
+}
+function checkDeaths() {
+  let changed = false;
+  for (const p of players) {
+    if (!p || !p.alive || p.cells > 0) continue;
+    p.alive = false; changed = true;
+    for (const at of attacks) { if (at.a === p.id) at.dead = true; else if (at.t === p.id) endAttack(at); }
+    boats = boats.filter(b => b.pid !== p.id);
+    for (const u of units) if (!u.dead && u.owner === p.id) removeUnit(u);
+    for (const q of players) if (q) { q.allies.delete(p.id); q.pend.delete(p.id); if (q.target === p.id) q.target = 0; }
+    const K = p.killer ? players[p.killer] : null, g = p.gold;
+    if (K && K.alive) K.gold += g;
+    p.gold = 0; p.troops = 0;
+    if (demo || p.id === me) continue;
+    if (p.killer === me) { stats.kills++; logEvent(t('youElim', p.name, fmt(g)), 'good'); vib(30); }
+    else if (p.type !== 'tribe') logEvent(t('elim', p.name));
+  }
+  if (changed) rebuildIdx();
 }
 function checkEnd() {
   const alive = players.filter(p => p && p.alive);
   const top = alive.reduce((a, b) => (b.cells > a.cells ? b : a), alive[0]);
-  if (demo) { if (!top || top.cells >= WIN_FRAC * totalLand || alive.length <= 1) startDemo(); return; }
-  const M = players[me];
+  if (demo) { if (!top || top.cells >= WIN_FRAC * totalLand || alive.length <= 1 || gameTime > 600) startDemo(); return; }
+  const M = ME();
   if (M.alive) stats.peak = Math.max(stats.peak, M.cells / totalLand);
   if (phase !== 'play') return;
   if (!M.alive) return gameOver(false, null);
@@ -592,170 +1097,238 @@ function checkEnd() {
   if (top !== M && top.cells >= WIN_FRAC * totalLand) return gameOver(false, top);
 }
 
-/* ============================================================ game flow */
+/* ================================================================ game flow */
 function alloc() {
   const portrait = innerHeight >= innerWidth;
-  W = portrait ? 170 : 280; H = portrait ? 280 : 170; N = W * H;
-  owner = new Uint8Array(N); distT = new Uint16Array(N); dmarkArr = new Uint8Array(N);
-  prevArr = new Int32Array(N); queueArr = new Int32Array(N);
+  W = portrait ? 220 : 380; H = portrait ? 380 : 220; N = W * H;
+  owner = new Uint8Array(N); distT = new Uint16Array(N); dmarkArr = new Uint8Array(N); fallout = new Uint8Array(N);
+  prevArr = new Int32Array(N); queueArr = new Int32Array(N); compArr = new Int32Array(N);
   off = document.createElement('canvas'); off.width = W; off.height = H; offctx = off.getContext('2d');
   img = offctx.createImageData(W, H); buf32 = new Uint32Array(img.data.buffer);
 }
-function newWorld(mapType, nBots, human) {
+function newWorld(mapType, nNations, nTribes, human) {
   alloc();
   const types = ['cont', 'arch', 'pan'];
   genMap(mapType === 'rnd' ? types[Math.random() * 3 | 0] : mapType, Math.random() * 1e9 | 0);
-  makePlayers(nBots, human);
-  regionCnt = new Int32Array(NP * R); attacks = []; boats = []; attackIdx = new Int16Array(NP * NP).fill(-1); adj = new Int32Array(NP * NP);
-  dirty = []; dmarkArr.fill(0);
-  tickN = 0; gameTime = 0; acc = 0; stats = { peak: 0, kills: 0 }; alertAt = {};
-  spawnBots();
+  makePlayers(nNations, nTribes, human);
+  regionCnt = new Int32Array(NP * R); attackIdx = new Int16Array(NP * NP).fill(-1); adj = new Int32Array(NP * NP); rel = new Float32Array(NP * NP);
+  attacks = []; boats = []; trades = []; nukes = []; units = []; fx = []; buildingAt = new Map(); tradeCache = new Map(); defPosts = [];
+  dirty = []; dmarkArr.fill(0); falloutCells = [];
+  tickN = 0; gameTime = 0; playStart = 0; acc = 0; stats = { peak: 0, kills: 0 }; alertAt = {}; buildMode = null;
+  spawnAll(human);
   computeLabels(); fullRepaint(); fitCamera();
 }
 function startDemo() {
-  demo = true; phase = 'demo';
-  newWorld('rnd', 22, false);
-  for (const p of players) if (p) p.next = rand(0, 1.5);
+  demo = true; phase = 'demo'; closeSheet();
+  newWorld('rnd', 14, 30, false);
+  playStart = -IMMUNE_S;
+  for (const p of players) if (p) { p.next = rand(0, 1.5); p.gold = 3e5; }
 }
 function startGame() {
   demo = false; speed = 1; $('bSpeed').textContent = '1×';
-  newWorld(settings.map, settings.bots, true);
-  phase = 'spawn'; spawnTimer = 10; paused = false;
-  showScreen(null); setHud(true);
+  newWorld(settings.map, settings.bots, settings.tribes, true);
+  phase = 'spawn'; spawnTimer = 10; paused = false; $('log').innerHTML = '';
+  showScreen(null); setHud(true); buildBar();
   store.set('settings', settings);
 }
 function beginPlay() {
-  const M = players[me];
+  const M = ME();
   if (!M.cells) {
-    // pick the free spot farthest from every rival
     let best = -1, bd = -1;
-    for (let k = 0; k < 400; k++) {
+    for (let k = 0; k < 500; k++) {
       const i = Math.random() * N | 0; if (!terr[i] || owner[i]) continue;
       const x = i % W, y = i / W | 0; let d = 1e9;
       for (const q of players) if (q && q !== M && q.cells) d = Math.min(d, Math.hypot(q.lx - x, q.ly - y));
       if (d > bd) { bd = d; best = i; }
     }
-    if (best >= 0 && placeSpawn(me, best % W, best / W | 0) >= 10) { M.lx = best % W; M.ly = best / W | 0; }
-    else {
-      clearPlayer(me);
-      for (let tries = 0; tries < 5000; tries++) {
-        const i = Math.random() * N | 0; if (!terr[i] || owner[i]) continue;
-        if (placeSpawn(me, i % W, i / W | 0) >= 10) break; clearPlayer(me);
-      }
-    }
+    if (best >= 0) { placeSpawn(me, best % W, best / W | 0, 3); M.lx = best % W; M.ly = best / W | 0; }
   }
-  phase = 'play'; $('banner').style.display = 'none';
+  phase = 'play'; playStart = gameTime; setBanner(null);
   for (const p of players) if (p) p.next = gameTime + rand(0, 1.2);
   computeLabels();
 }
 function gameOver(win, dom) {
-  phase = 'over';
+  phase = 'over'; buildMode = null; closeSheet(); setBanner(null);
   const s = store.get('stats', { games: 0, wins: 0, best: 0 });
   s.games++; if (win) s.wins++; s.best = Math.max(s.best, Math.round(stats.peak * 100)); store.set('stats', s);
   $('overTitle').textContent = t(win ? 'win' : 'lose'); $('overTitle').className = win ? 'win' : 'lose';
-  $('overSub').textContent = win ? t('winSub', pct(Math.round(players[me].cells / totalLand * 100))) : dom ? t('domSub', dom.name) : t('loseSub');
+  $('overSub').textContent = win ? t('winSub', pct(Math.round(ME().cells / totalLand * 100))) : dom ? t('domSub', dom.name) : t('loseSub');
   const m = Math.floor(gameTime / 60), sec = Math.floor(gameTime % 60);
   $('oTime').textContent = m + ':' + String(sec).padStart(2, '0');
-  $('oPeak').textContent = pct(Math.round(stats.peak * 100));
-  $('oKills').textContent = stats.kills;
+  $('oPeak').textContent = pct(Math.round(stats.peak * 100)); $('oKills').textContent = stats.kills;
   $('bSpect').style.display = win ? 'none' : '';
   vib(win ? 60 : 120);
   setTimeout(() => showScreen('overScr'), 700);
 }
 function toMenu() { showScreen('menu'); setHud(false); startDemo(); updateStatLine(); }
 function showScreen(id) { for (const s of ['menu', 'pauseScr', 'overScr']) $(s).classList.toggle('on', s === id); }
-function setHud(on) { for (const s of ['top', 'lb', 'bottom']) $(s).classList.toggle('on', on); if (!on) $('banner').style.display = 'none'; }
+function setHud(on) { for (const s of ['top', 'lb', 'bottom', 'log']) $(s).classList.toggle('on', on); if (!on) { setBanner(null); closeSheet(); } }
 function updateStatLine() { const s = store.get('stats', { games: 0, wins: 0, best: 0 }); $('statLine').textContent = t('stats', s.games, s.wins, pct(s.best)); }
-
-/* ============================================================ rendering */
-const cv = $('cv'), ctx = cv.getContext('2d');
-let dpr = 1, cw = 0, ch = 0, scale = 2, ox = 0, oy = 0, ripples = [];
-function resize() {
-  dpr = Math.min(2, window.devicePixelRatio || 1); cw = innerWidth; ch = innerHeight;
-  cv.width = cw * dpr | 0; cv.height = ch * dpr | 0; if (owner) clampCam(); needRender = true;
+function setBanner(txt, cancel) {
+  const b = $('banner'); if (!txt) { b.style.display = 'none'; return; }
+  b.style.display = 'flex'; $('bannerTxt').textContent = txt; $('bannerX').style.display = cancel ? '' : 'none';
 }
+
+/* ================================================================ rendering */
+const cv = $('cv'), ctx = cv.getContext('2d');
+let dpr = 1, cw = 0, ch = 0, scale = 2, ox = 0, oy = 0, ripples = [], shake = 0;
+function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); cw = innerWidth; ch = innerHeight; cv.width = cw * dpr | 0; cv.height = ch * dpr | 0; if (owner) clampCam(); needRender = true; }
 function fitScale() { return Math.min(cw / W, ch / H); }
 function fitCamera() { scale = fitScale() * (demo ? 1.15 : 1); ox = (cw - W * scale) / 2; oy = (ch - H * scale) / 2; needRender = true; }
 function clampCam() {
-  const f = fitScale(); scale = Math.max(f * 0.8, Math.min(f * 14, scale));
+  const f = fitScale(); scale = Math.max(f * 0.8, Math.min(f * 16, scale));
   ox = Math.max(cw * 0.5 - W * scale, Math.min(cw * 0.5, ox)); oy = Math.max(ch * 0.5 - H * scale, Math.min(ch * 0.5, oy));
 }
 function cellColor(i) {
-  const o = owner[i]; if (!o) return tcol[i];
+  const o = owner[i], c = tcol[i];
+  let r = c & 255, g = c >> 8 & 255, b = c >> 16 & 255;
+  if (fallout[i]) { const k = fallout[i] / 255 * 0.65; r = mix(r, 96, k); g = mix(g, 124, k); b = mix(b, 46, k); }
+  if (!o) return fallout[i] ? rgb32(r | 0, g | 0, b | 0) : c;
   const p = players[o], x = i % W;
   if (x === 0 || x === W - 1 || i < W || i >= N - W || owner[i - 1] !== o || owner[i + 1] !== o || owner[i - W] !== o || owner[i + W] !== o) return p.border;
-  const c = tcol[i];
-  return rgb32((p.r * 0.78 + (c & 255) * 0.22) | 0, (p.g * 0.78 + (c >> 8 & 255) * 0.22) | 0, (p.b * 0.78 + (c >> 16 & 255) * 0.22) | 0);
+  return rgb32((p.r * 0.62 + r * 0.38) | 0, (p.g * 0.62 + g * 0.38) | 0, (p.b * 0.62 + b * 0.38) | 0);
 }
 function fullRepaint() { for (let i = 0; i < N; i++) buf32[i] = terr[i] ? cellColor(i) : tcol[i]; offctx.putImageData(img, 0, 0); }
-function fmt(n) { n = Math.max(0, n); return n < 1000 ? String(n | 0) : n < 1e5 ? (n / 1000).toFixed(1) + 'K' : n < 1e6 ? (n / 1000 | 0) + 'K' : (n / 1e6).toFixed(1) + 'M'; }
+
+// one icon drawer for map markers and the build bar; draws in a box of half-size s around (x,y)
+function glyph(g, type, x, y, s, col) {
+  g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 0.16; g.lineJoin = 'round'; g.lineCap = 'round';
+  const P = pts => { g.beginPath(); pts.forEach(([a, b], k) => k ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.fill(); };
+  const missile = () => P([[-.12, .3], [-.12, -.6], [0, -.9], [.12, -.6], [.12, .3]]);
+  if (type === 'city') P([[-.8, .7], [-.8, -.1], [-.45, -.1], [-.45, -.6], [0, -.85], [.1, -.85], [.1, -.3], [.45, -.3], [.45, 0], [.8, 0], [.8, .7]]);
+  else if (type === 'port') { g.beginPath(); g.arc(0, -.6, .2, 0, 7); g.moveTo(0, -.4); g.lineTo(0, .7); g.moveTo(-.4, -.15); g.lineTo(.4, -.15); g.moveTo(-.7, .2); g.quadraticCurveTo(-.6, .75, 0, .75); g.quadraticCurveTo(.6, .75, .7, .2); g.lineWidth = .2; g.stroke(); }
+  else if (type === 'defense') P([[0, -.85], [.75, -.55], [.65, .25], [0, .85], [-.65, .25], [-.75, -.55]]);
+  else if (type === 'silo') P([[0, -.9], [.3, -.45], [.3, .45], [.6, .8], [-.6, .8], [-.3, .45], [-.3, -.45]]);
+  else if (type === 'sam') { P([[-.75, .8], [.75, .8], [.45, .35], [-.45, .35]]); g.save(); g.rotate(-.6); missile(); g.restore(); g.save(); g.rotate(.6); missile(); g.restore(); }
+  else if (type === 'warship') { P([[-.9, .15], [.9, .15], [.6, .65], [-.65, .65]]); P([[-.35, .15], [-.35, -.3], [.25, -.3], [.25, .15]]); P([[-.05, -.3], [-.05, -.75], [.05, -.75], [.05, -.3]]); }
+  else if (type === 'atom' || type === 'hydro') {
+    for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, type === 'hydro' ? .9 : .8, k * 2.094 - 0.5, k * 2.094 + 0.55); g.closePath(); g.fill(); }
+    g.beginPath(); g.arc(0, 0, .2, 0, 7); g.fill();
+    if (type === 'hydro') { g.beginPath(); g.arc(0, 0, .95, 0, 7); g.lineWidth = .1; g.stroke(); }
+  }
+  g.restore();
+}
 function render() {
   if (dirty.length) {
     for (const i of dirty) { dmarkArr[i] = 0; buf32[i] = terr[i] ? cellColor(i) : tcol[i]; }
     dirty.length = 0; offctx.putImageData(img, 0, 0);
   }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#0e2654'; ctx.fillRect(0, 0, cw, ch);
+  const now = performance.now();
+  let sx = 0, sy = 0; if (shake > 0.3) { sx = rand(-shake, shake); sy = rand(-shake, shake); shake *= 0.88; } else shake = 0;
+  ctx.setTransform(dpr, 0, 0, dpr, sx * dpr, sy * dpr);
+  ctx.fillStyle = '#10295a'; ctx.fillRect(-20, -20, cw + 40, ch + 40);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(off, 0, 0, W, H, ox, oy, W * scale, H * scale);
-  // boats
+  const SX = x => ox + (x + 0.5) * scale, SY = y => oy + (y + 0.5) * scale;
+  const pc = p => `rgb(${p.r},${p.g},${p.b})`;
+  if (buildMode === 'defense' || buildMode === 'sam') {
+    const r = buildMode === 'defense' ? DEF_R : SAM_R;
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+    for (const u of units) if (!u.dead && u.owner === me && u.type === buildMode) { ctx.beginPath(); ctx.arc(SX(u.x), SY(u.y), r * scale, 0, 7); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+  // structures
+  const ms = clamp(scale * 2.1, 6, 15);
+  for (const u of units) {
+    if (u.dead || !UT[u.type].s) continue;
+    const x = SX(u.x), y = SY(u.y); if (x < -20 || y < -20 || x > cw + 20 || y > ch + 20) continue;
+    ctx.globalAlpha = u.left ? 0.55 : 1;
+    ctx.fillStyle = pc(players[u.owner]); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - ms, y - ms, ms * 2, ms * 2, ms * 0.35); else ctx.rect(x - ms, y - ms, ms * 2, ms * 2); ctx.fill(); ctx.stroke();
+    glyph(ctx, u.type, x, y, ms * 0.72, '#fff');
+    if (u.left) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, ms * 1.25, -1.57, -1.57 + 6.283 * (1 - u.left / UT[u.type].time)); ctx.stroke(); }
+    if (u.cd > 0 && (u.type === 'silo' || u.type === 'sam')) { ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, ms, -1.57, -1.57 + 6.283 * u.cd / 90); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  // ships
   const frac = Math.min(1, acc / TICK);
+  const shipAt = (s, spd) => { const pos = Math.min(s.path.length - 1, s.pos + spd * frac), k = Math.floor(pos), f = pos - k, a = s.path[k], c = s.path[Math.min(s.path.length - 1, k + 1)]; return [SX(mix(a % W, c % W, f)), SY(mix(a / W | 0, c / W | 0, f))]; };
+  for (const s of trades) {
+    const [x, y] = shipAt(s, 1), r = clamp(scale * 1.1, 3, 8);
+    ctx.fillStyle = '#f4f1e6'; ctx.strokeStyle = pc(players[s.owner]); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke();
+  }
   for (const b of boats) {
-    const p = players[b.pid], pos = Math.min(b.path.length - 1, b.pos + BOAT_SPEED * frac);
-    const k = Math.floor(pos), f = pos - k, a = b.path[k], c = b.path[Math.min(b.path.length - 1, k + 1)];
-    const x = ox + (mix(a % W, c % W, f) + 0.5) * scale, y = oy + (mix(a / W | 0, c / W | 0, f) + 0.5) * scale;
+    const p = players[b.pid], [x, y] = shipAt(b, 1.3);
     if (b.pid === me && !demo) {
       ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.setLineDash([4, 5]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y);
-      for (let j = k + 1; j < b.path.length; j += 2) ctx.lineTo(ox + (b.path[j] % W + 0.5) * scale, oy + ((b.path[j] / W | 0) + 0.5) * scale);
+      for (let j = Math.floor(b.pos) + 1; j < b.path.length; j += 2) ctx.lineTo(SX(b.path[j] % W), SY(b.path[j] / W | 0));
       ctx.stroke(); ctx.setLineDash([]);
     }
-    const r = Math.max(5, scale * 1.6);
-    ctx.fillStyle = `rgb(${p.r},${p.g},${p.b})`; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+    const r = clamp(scale * 1.6, 5, 12);
+    ctx.fillStyle = pc(p); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(x - r, y - r * 0.2); ctx.lineTo(x + r, y - r * 0.2); ctx.lineTo(x + r * 0.6, y + r * 0.6); ctx.lineTo(x - r * 0.6, y + r * 0.6); ctx.closePath(); ctx.fill(); ctx.stroke();
-    if (scale > 2.5) { ctx.font = `700 ${Math.max(9, r)}px system-ui`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(fmt(b.troops), x, y - r * 0.6); }
+    if (scale > 2.2) { ctx.font = `700 ${Math.max(9, r)}px system-ui`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(fmt(b.troops), x, y - r * 0.7); }
+  }
+  for (const u of units) {
+    if (u.dead || u.type !== 'warship') continue;
+    const x = SX(u.x), y = SY(u.y), r = clamp(scale * 2.2, 7, 16), p = players[u.owner];
+    ctx.fillStyle = '#2c3442'; ctx.strokeStyle = pc(p); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke();
+    glyph(ctx, 'warship', x, y, r * 0.75, pc(p));
+    if (u.hp < 1000) { ctx.fillStyle = '#300'; ctx.fillRect(x - r, y + r + 2, r * 2, 3); ctx.fillStyle = '#5bd67a'; ctx.fillRect(x - r, y + r + 2, r * 2 * u.hp / 1000, 3); }
+  }
+  // nukes in flight with their blast zone
+  for (const n of nukes) {
+    const k = Math.min(1, (n.t + frac) / n.dur), x = SX(mix(n.sx, n.tx, k)), y = SY(mix(n.sy, n.ty, k)) - Math.sin(Math.PI * k) * Math.hypot(n.tx - n.sx, n.ty - n.sy) * scale * 0.3;
+    const tx = SX(n.tx), ty = SY(n.ty);
+    ctx.strokeStyle = `rgba(255,70,70,${0.5 + 0.4 * Math.sin(now / 120)})`; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.arc(tx, ty, UT[n.type].r2 * scale, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,60,60,.12)'; ctx.beginPath(); ctx.arc(tx, ty, UT[n.type].r1 * scale, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffeb7a'; ctx.shadowColor = '#ff7a3d'; ctx.shadowBlur = 12; ctx.beginPath(); ctx.arc(x, y, n.type === 'hydro' ? 5 : 3.5, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  }
+  // effects
+  fx = fx.filter(e => now - e.t < (e.k === 'boom' ? 1400 : 400));
+  for (const e of fx) {
+    const k = (now - e.t) / (e.k === 'boom' ? 1400 : 400);
+    if (e.k === 'boom') {
+      const x = SX(e.x), y = SY(e.y), r = Math.max(6, e.r * scale), rr = r * (0.6 + k * 0.6);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, rr);
+      g.addColorStop(0, `rgba(255,255,220,${1 - k})`); g.addColorStop(0.4, `rgba(255,170,60,${0.85 * (1 - k)})`); g.addColorStop(1, 'rgba(255,60,20,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fill();
+      ctx.strokeStyle = `rgba(255,255,255,${0.7 * (1 - k)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r * (0.3 + k * 1.3), 0, 7); ctx.stroke();
+    } else {
+      ctx.strokeStyle = e.k === 'sam' ? `rgba(120,230,255,${1 - k})` : `rgba(255,230,140,${1 - k})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(SX(e.x0), SY(e.y0)); ctx.lineTo(SX(e.x1), SY(e.y1)); ctx.stroke();
+    }
   }
   // labels
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   for (const p of players) {
     if (!p || !p.alive || !p.cells || p.ld < 2) continue;
-    const x = ox + (p.lx + 0.5) * scale, y = oy + (p.ly + 0.5) * scale;
-    if (x < -50 || y < -50 || x > cw + 50 || y > ch + 50) continue;
-    const room = p.ld * scale * 1.7;
-    let fs = Math.min(30, room * 0.42); if (fs < 7) continue;
-    const nameFs = Math.min(fs, room * 1.15 / Math.max(3, p.name.length) * 1.6);
-    const mine = p.id === me && !demo;
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.55)';
-    if (nameFs >= 6.5) {
-      ctx.font = `600 ${nameFs}px system-ui`; ctx.fillStyle = mine ? '#ffe27a' : '#fff';
-      ctx.strokeText(p.name, x, y - fs * 0.45); ctx.fillText(p.name, x, y - fs * 0.45);
+    const x = SX(p.lx), y = SY(p.ly);
+    if (x < -60 || y < -60 || x > cw + 60 || y > ch + 60) continue;
+    const room = p.ld * scale * 1.7, fs = Math.min(28, room * 0.42); if (fs < 6.5) continue;
+    const nameFs = Math.min(fs * 0.85, room * 1.9 / Math.max(3, p.name.length));
+    const mine = p.id === me && !demo, al = !demo && allied(me, p.id), tr = isTraitor(p);
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)';
+    const col = mine ? '#ffe27a' : al ? '#9eeaff' : tr ? '#ff9a9a' : '#fff';
+    ctx.fillStyle = col;
+    if (nameFs >= 6) {
+      const nm = (al ? '🤝 ' : '') + (tr ? '⚠ ' : '') + p.name;
+      ctx.font = `600 ${nameFs}px system-ui`; ctx.strokeText(nm, x, y - fs * 0.45); ctx.fillText(nm, x, y - fs * 0.45);
     }
-    ctx.font = `800 ${fs}px system-ui`; ctx.fillStyle = mine ? '#ffe27a' : '#fff';
-    ctx.strokeText(fmt(p.troops), x, y + fs * 0.5); ctx.fillText(fmt(p.troops), x, y + fs * 0.5);
+    ctx.font = `800 ${fs}px system-ui`; ctx.strokeText(fmt(p.troops), x, y + fs * 0.5); ctx.fillText(fmt(p.troops), x, y + fs * 0.5);
+    if (p.emoji && p.emojiUntil > now) { ctx.font = `${clamp(fs * 0.9, 12, 22)}px system-ui`; ctx.fillText(p.emoji, x, y - fs * 1.2 - 4); }
   }
-  // tap ripples
-  const now = performance.now();
   ripples = ripples.filter(r => now - r.t < 500);
-  for (const r of ripples) {
-    const k = (now - r.t) / 500; ctx.strokeStyle = `rgba(${r.c},${1 - k})`; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(ox + r.x * scale, oy + r.y * scale, 6 + k * 26, 0, Math.PI * 2); ctx.stroke();
-  }
-  // my spawn marker during spawn phase
-  if (phase === 'spawn' && players[me].cells) {
-    const p = players[me], k = (now % 1000) / 1000;
-    ctx.strokeStyle = `rgba(255,226,122,${1 - k})`; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(ox + (p.lx + 0.5) * scale, oy + (p.ly + 0.5) * scale, 8 + k * 20 + scale * 4, 0, Math.PI * 2); ctx.stroke();
+  for (const r of ripples) { const k = (now - r.t) / 500; ctx.strokeStyle = `rgba(${r.c},${1 - k})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ox + r.x * scale, oy + r.y * scale, 6 + k * 26, 0, 7); ctx.stroke(); }
+  if (phase === 'spawn' && ME().cells) {
+    const p = ME(), k = (now % 1000) / 1000;
+    ctx.strokeStyle = `rgba(255,226,122,${1 - k})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(SX(p.lx), SY(p.ly), 8 + k * 20 + scale * 3, 0, 7); ctx.stroke();
   }
 }
 
-/* ============================================================ HUD */
-let hudT = 0, lbT = 0;
+/* ================================================================ HUD */
+let hudT = 0, lbT = 0, sheetT = 0;
 function updateHud() {
-  if (demo || phase === 'menu') return;
-  const M = players[me];
-  if (phase === 'spawn') { $('banner').style.display = 'block'; $('banner').textContent = t('spawn', Math.ceil(spawnTimer)); }
-  $('hTroops').textContent = fmt(M.troops); $('hMax').textContent = '/' + fmt(maxTroops(M));
-  $('hRate').textContent = '+' + fmt(growthRate(M)) + '/s';
-  $('hLand').textContent = pct((M.cells / totalLand * 100).toFixed(M.cells / totalLand < 0.1 ? 1 : 0));
+  if (demo || phase === 'menu' || !players.length) return;
+  const M = ME();
+  if (phase === 'spawn') setBanner(t('spawn', Math.ceil(spawnTimer)));
+  $('hTroops').textContent = fmt(M.troops); $('hMax').textContent = fmt(maxTroops(M));
+  $('hRate').textContent = '+' + fmt(Math.max(0, growthPerTick(M)) * 10) + '/s';
+  $('hGold').textContent = fmt(M.gold); $('hGRate').textContent = '+' + fmt(goldPerTick(M) * 10) + '/s';
+  const lp = M.cells / totalLand * 100;
+  $('hLand').textContent = pct(lp.toFixed(lp < 10 ? 1 : 0)); $('hWin').textContent = t('toWin', pct(WIN_FRAC * 100));
   $('ratioPct').textContent = pct(Math.round(ratio * 100)); $('ratioAmt').textContent = fmt(M.troops * ratio);
   const mine = attacks.filter(a => a.a === me && !a.dead);
   const key = mine.map(a => a.t + ':' + fmt(a.troops)).join('|') + boats.filter(b => b.pid === me).map(b => fmt(b.troops)).join(',');
@@ -770,32 +1343,129 @@ function updateHud() {
     }
     for (const b of boats.filter(b => b.pid === me)) { const el = document.createElement('span'); el.className = 'chip'; el.textContent = '⛵ ' + fmt(b.troops); $('chips').appendChild(el); }
   }
+  for (const el of $('bar').children) {
+    const type = el.dataset.type, c = costOf(M, type);
+    el.classList.toggle('no', M.gold < c); el.classList.toggle('sel', buildMode === type);
+    const cs = fmt(c); if (el.lastChild.textContent !== cs) el.lastChild.textContent = cs;
+  }
   const now = performance.now();
-  if (now - lbT > 600) {
+  if (now - lbT > 700) {
     lbT = now;
     const alive = players.filter(p => p && p.alive).sort((a, b) => b.cells - a.cells);
     const rank = alive.indexOf(M);
-    let rows = alive.slice(0, 5).map((p, k) => [k + 1, p]);
-    if (rank >= 5) rows.push([rank + 1, M]);
-    $('lb').innerHTML = rows.map(([k, p]) => `<div class="r${p === M ? ' me' : ''}"><span class="k">${k}</span><span class="dot" style="background:rgb(${p.r},${p.g},${p.b})"></span><span class="n">${esc(p.name)}</span><span>${pct((p.cells / totalLand * 100).toFixed(1))}</span></div>`).join('');
+    const rows = alive.slice(0, 5).map((p, k) => [k + 1, p]); if (rank >= 5) rows.push([rank + 1, M]);
+    $('lb').innerHTML = rows.map(([k, p]) => `<div class="r${p === M ? ' me' : ''}" data-pid="${p.id}"><span class="k">${k}</span><span class="dot" style="background:rgb(${p.r},${p.g},${p.b})"></span><span class="n">${allied(me, p.id) ? '🤝' : ''}${esc(p.name)}</span><span>${pct((p.cells / totalLand * 100).toFixed(1))}</span></div>`).join('');
+  }
+  if (sheetPid && now - sheetT > 500) { sheetT = now; renderSheet(); }
+}
+function buildBar() {
+  const bar = $('bar'); bar.innerHTML = '';
+  for (const type of BUILD_ORDER) {
+    const b = document.createElement('button'); b.className = 'bb'; b.dataset.type = type;
+    const c = document.createElement('canvas'); c.width = c.height = 52; glyph(c.getContext('2d'), type, 26, 26, 22, UT[type].nuke ? '#ff8a6a' : '#e8eefc');
+    const n = document.createElement('span'); n.style.color = 'var(--dim)'; n.textContent = t(type);
+    const cost = document.createElement('span');
+    b.append(c, n, cost);
+    b.onclick = () => {
+      if (phase !== 'play') return;
+      buildMode = buildMode === type ? null : type;
+      setBanner(buildMode ? t(UT[type].nuke ? 'nukeHint' : type === 'warship' ? 'shipHint' : 'buildHint', t(type)) : null, true);
+      updateHud(); needRender = true;
+    };
+    bar.appendChild(b);
   }
 }
-function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function logEvent(text, kind, actions, ttl) {
+  const box = $('log'); while (box.children.length >= 4) box.firstChild.remove();
+  const el = document.createElement('div'); el.className = 'ev ' + (kind || '');
+  const s = document.createElement('div'); s.textContent = text; el.appendChild(s);
+  if (actions) {
+    const row = document.createElement('div'); row.className = 'acts';
+    for (const [label, fn, cls] of actions) { const b = document.createElement('button'); b.textContent = label; if (cls) b.className = cls; b.onclick = () => { fn(); el.remove(); }; row.appendChild(b); }
+    el.appendChild(row);
+  }
+  box.appendChild(el);
+  const life = (ttl || 7) * 1000;
+  setTimeout(() => { el.style.opacity = '0'; }, life - 400); setTimeout(() => el.remove(), life);
+}
 function toast(msg, kind) {
   const box = $('toasts'); while (box.children.length >= 3) box.firstChild.remove();
   const el = document.createElement('div'); el.className = 'toast ' + (kind || ''); el.textContent = msg; box.appendChild(el);
-  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-8px)'; }, 2200);
-  setTimeout(() => el.remove(), 2700);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-8px)'; }, 2000);
+  setTimeout(() => el.remove(), 2500);
 }
 function vib(ms) { try { if (window.Android && Android.vibrate) Android.vibrate(ms); else if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+let actx = null;
+function sfx(kind) {
+  if (!soundOn || demo) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const n = actx.currentTime, g = actx.createGain(); g.connect(actx.destination);
+    if (kind === 'boom') {
+      const len = actx.sampleRate * 1.2 | 0, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
+      const src = actx.createBufferSource(), f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500;
+      src.buffer = buf; src.connect(f); f.connect(g); g.gain.value = 0.6; src.start();
+    } else {
+      const o = actx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(220, n); o.frequency.exponentialRampToValueAtTime(880, n + 0.5);
+      g.gain.setValueAtTime(0.06, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.6); o.connect(g); o.start(); o.stop(n + 0.6);
+    }
+  } catch (e) {}
+}
 
-/* ============================================================ input */
-const ptrs = new Map(); let tapOk = false, pinch = null, panned = false;
+/* ================================================================ player sheet */
+function openSheet(pid) { if (!pid || demo) return; sheetPid = pid; renderSheet(); $('sheet').style.display = 'flex'; $('bottom').style.visibility = 'hidden'; }
+function closeSheet() { sheetPid = 0; $('sheet').style.display = 'none'; $('bottom').style.visibility = ''; }
+function renderSheet() {
+  const p = players[sheetPid]; if (!p) return closeSheet();
+  const M = ME(), self = p.id === me, al = allied(me, p.id);
+  const tag = self ? t('human') : al ? t('ally') : isTraitor(p) ? t('traitor') : t(p.type);
+  const exp = al ? ' · ' + t('expires', Math.ceil(p.allies.get(me) - gameTime) + 's') : '';
+  let h = `<div class="hd"><span class="sw" style="background:rgb(${p.r},${p.g},${p.b})"></span><span class="nm">${esc(p.name)}</span>
+    <span class="tg ${al ? 'ally' : isTraitor(p) ? 'tr' : ''}">${esc(tag + exp)}</span><button class="x" data-a="close">✕</button></div>
+    <div class="grid"><div><b>${p.alive ? fmt(p.troops) : '—'}</b><small>${t('troops')}</small></div><div><b>${fmt(p.gold)}</b><small>${t('gold')}</small></div>
+    <div><b>${pct((p.cells / totalLand * 100).toFixed(1))}</b><small>${t('land')}</small></div>
+    <div><b>${p.cnt.city}</b><small>${t('cities')}</small></div><div><b>${p.cnt.port}</b><small>${t('ports')}</small></div><div><b>${p.cnt.defense} · ${p.cnt.silo}</b><small>${t('defs')} · ${t('nukes')}</small></div></div>`;
+  if (!self && p.alive) {
+    const amtT = M.troops * ratio, amtG = Math.floor(M.gold / 4);
+    h += `<div class="acts">`;
+    if (!al) h += `<button class="red" data-a="atk">${t('attackP')}</button>`;
+    if (p.type !== 'tribe') h += al ? `<button class="red" data-a="break">${t('breakAlly')}</button>` : `<button class="blue" data-a="ally" ${M.pend.has(p.id) || isTraitor(M) ? 'disabled' : ''}>${t('reqAlly')}</button>`;
+    h += `<button data-a="dt" ${amtT < 1 ? 'disabled' : ''}>${t('sendT', fmt(amtT))}</button><button data-a="dg" ${amtG < 1 ? 'disabled' : ''}>${t('sendG', fmt(amtG))}</button></div>`;
+    h += `<div class="emo">${EMOJIS.map(e => `<button data-e="${e}">${e}</button>`).join('')}</div>`;
+  }
+  $('sheet').innerHTML = h;
+}
+$('sheet').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = players[sheetPid], M = ME();
+  if (b.dataset.a === 'close') return closeSheet();
+  if (!p || !p.alive || phase !== 'play') return;
+  if (b.dataset.e) { sendEmoji(me, p.id, b.dataset.e); return; }
+  const a = b.dataset.a;
+  if (a === 'atk') {
+    if (adj[me * NP + p.id] > 0) { if (!launchAttack(me, p.id, M.troops * ratio)) toast(t('immune'), 'bad'); }
+    else { const r = launchBoat(me, p.ly * W + p.lx, M.troops * ratio); toast(t(r === 'ok' ? 'boatGo' : r), r === 'ok' ? 'good' : 'bad'); }
+    closeSheet(); return;
+  }
+  if (a === 'ally') { M.pend.set(p.id, gameTime + 20); toast(t('reqSent')); setTimeout(() => { M.pend.delete(p.id); if (p.alive && M.alive && phase === 'play') requestAlliance(me, p.id); }, 1200); }
+  if (a === 'break') betray(me, p.id);
+  if (a === 'dt') donate(me, p.id, 't', M.troops * ratio);
+  if (a === 'dg') donate(me, p.id, 'g', Math.floor(M.gold / 4));
+  renderSheet();
+});
+
+/* ================================================================ input */
+const ptrs = new Map(); let tapOk = false, pinch = null, panned = false, lpTimer = 0;
 cv.addEventListener('pointerdown', e => {
   try { cv.setPointerCapture(e.pointerId); } catch (_) {}
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() });
-  if (ptrs.size === 1) { tapOk = true; panned = false; }
-  else { tapOk = false; startPinch(); }
+  clearTimeout(lpTimer);
+  if (ptrs.size === 1) {
+    tapOk = true; panned = false;
+    const x = e.clientX, y = e.clientY;
+    lpTimer = setTimeout(() => { if (tapOk && ptrs.size === 1) { tapOk = false; onLongPress(x, y); } }, 480);
+  } else { tapOk = false; startPinch(); }
 });
 function startPinch() {
   const [a, b] = [...ptrs.values()]; const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
@@ -805,7 +1475,7 @@ cv.addEventListener('pointermove', e => {
   const p = ptrs.get(e.pointerId); if (!p) return;
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
   if (ptrs.size === 1) {
-    if (Math.hypot(p.x - p.sx, p.y - p.sy) > 9) { tapOk = false; panned = true; }
+    if (Math.hypot(p.x - p.sx, p.y - p.sy) > 9) { tapOk = false; panned = true; clearTimeout(lpTimer); }
     if (panned) { ox += dx; oy += dy; clampCam(); needRender = true; }
   } else if (ptrs.size === 2 && pinch) {
     const [a, b] = [...ptrs.values()]; const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
@@ -815,55 +1485,63 @@ cv.addEventListener('pointermove', e => {
 });
 function ptrEnd(e) {
   const p = ptrs.get(e.pointerId); if (!p) return;
-  ptrs.delete(e.pointerId);
+  ptrs.delete(e.pointerId); clearTimeout(lpTimer);
   if (tapOk && ptrs.size === 0 && e.type === 'pointerup' && performance.now() - p.t < 600) onTap(p.x, p.y);
   if (ptrs.size === 2) startPinch(); else pinch = null;
   if (ptrs.size === 1) { const q = [...ptrs.values()][0]; q.sx = q.x; q.sy = q.y; panned = true; }
 }
 cv.addEventListener('pointerup', ptrEnd); cv.addEventListener('pointercancel', ptrEnd);
+cv.addEventListener('contextmenu', e => { e.preventDefault(); onLongPress(e.clientX, e.clientY); });
 cv.addEventListener('wheel', e => {
   e.preventDefault();
   const wx = (e.clientX - ox) / scale, wy = (e.clientY - oy) / scale;
   scale *= Math.exp(-e.deltaY * 0.0015); clampCam();
   ox = e.clientX - wx * scale; oy = e.clientY - wy * scale; clampCam(); needRender = true;
 }, { passive: false });
+function cellAt(sx, sy) { const cx = Math.floor((sx - ox) / scale), cy = Math.floor((sy - oy) / scale); return cx < 0 || cy < 0 || cx >= W || cy >= H ? -1 : cy * W + cx; }
+function onLongPress(sx, sy) { if (demo || phase !== 'play') return; const i = cellAt(sx, sy); if (i >= 0 && owner[i]) { vib(12); openSheet(owner[i]); } }
 function onTap(sx, sy) {
   if (demo || paused) return;
-  const cx = Math.floor((sx - ox) / scale), cy = Math.floor((sy - oy) / scale);
-  if (cx < 0 || cy < 0 || cx >= W || cy >= H) return;
-  const i = cy * W + cx, M = players[me];
+  const i = cellAt(sx, sy); if (i < 0) return;
+  const cx = i % W, cy = i / W | 0, M = ME();
   if (phase === 'spawn') {
     if (!terr[i] || (owner[i] && owner[i] !== me)) return;
     clearPlayer(me);
-    if (placeSpawn(me, cx, cy) < 8) { clearPlayer(me); return; }
+    if (placeSpawn(me, cx, cy, 3) < 8) { clearPlayer(me); return; }
     M.lx = cx; M.ly = cy; computeLabels(); vib(15); needRender = true; return;
   }
   if (phase !== 'play' || !M.alive) return;
+  if (sheetPid) closeSheet();
+  if (buildMode) {
+    const r = tryBuild(me, buildMode, i);
+    if (r === 'ok') { vib(15); ripples.push({ x: cx + 0.5, y: cy + 0.5, t: performance.now(), c: '120,230,255' }); buildMode = null; setBanner(null); }
+    else toast(t(r), 'bad');
+    updateHud(); needRender = true; return;
+  }
   if (!terr[i]) { toast(t('water')); return; }
   const o = owner[i]; if (o === me) return;
+  if (allied(me, o)) { openSheet(o); return; }
   const troops = M.troops * ratio;
   if (troops < 1) { toast(t('notEnough'), 'bad'); return; }
   ripples.push({ x: cx + 0.5, y: cy + 0.5, t: performance.now(), c: '255,226,122' });
-  if (adj[me * NP + o] > 0 && regionCnt[me * R + region[i]] > 0) { launchAttack(me, o, troops); vib(12); }
-  else {
-    const r = launchBoat(me, i, troops);
-    if (r === 'ok') { toast(t('boatGo'), 'good'); vib(15); } else toast(t(r), 'bad');
-  }
+  if (adj[me * NP + o] > 0 && regionCnt[me * R + region[i]] > 0) { if (launchAttack(me, o, troops)) vib(12); else toast(t('immune'), 'bad'); }
+  else { const r = launchBoat(me, i, troops); if (r === 'ok') { toast(t('boatGo'), 'good'); vib(15); } else toast(t(r), 'bad'); }
   needRender = true; updateHud();
 }
 
-/* ============================================================ UI wiring */
+/* ================================================================ UI wiring */
 function bindSeg(id, key, num) {
   const seg = $(id);
   const sync = () => seg.querySelectorAll('button').forEach(b => b.classList.toggle('sel', String(settings[key]) === b.dataset.v));
   seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; settings[key] = num ? +b.dataset.v : b.dataset.v; sync(); store.set('settings', settings); });
   sync();
 }
-bindSeg('segMap', 'map'); bindSeg('segBots', 'bots', true); bindSeg('segDiff', 'diff');
+bindSeg('segMap', 'map'); bindSeg('segBots', 'bots', true); bindSeg('segTribes', 'tribes', true); bindSeg('segDiff', 'diff');
 $('nameIn').value = settings.name || '';
 $('nameIn').addEventListener('input', e => { settings.name = e.target.value.trim().slice(0, 14); store.set('settings', settings); });
 $('bPlay').onclick = () => { $('nameIn').blur(); startGame(); };
 $('bLang').onclick = () => { lang = lang === 'tr' ? 'en' : 'tr'; store.set('lang', lang); applyLang(); };
+$('bSound').onclick = () => { soundOn = !soundOn; store.set('sound', soundOn); applyLang(); };
 $('ratio').value = Math.round(store.get('ratio', 0.4) * 100);
 function syncRatio() { ratio = $('ratio').value / 100; $('ratio').style.setProperty('--p', ((ratio * 100 - 5) / 95 * 100) + '%'); store.set('ratio', ratio); updateHud(); }
 $('ratio').addEventListener('input', syncRatio);
@@ -875,10 +1553,13 @@ $('bMenu').onclick = () => { paused = false; toMenu(); };
 $('bMenu2').onclick = () => toMenu();
 $('bAgain').onclick = () => startGame();
 $('bSpect').onclick = () => { showScreen(null); phase = 'spectate'; };
-$('lb').onclick = () => $('lb').classList.toggle('min');
+$('bannerX').onclick = () => { buildMode = null; setBanner(null); updateHud(); needRender = true; };
+$('lb').onclick = e => { const r = e.target.closest('.r'); if (r && +r.dataset.pid !== me) openSheet(+r.dataset.pid); else $('lb').classList.toggle('min'); };
 function pause(on) { if (phase !== 'play' && phase !== 'spawn') return; paused = on; showScreen(on ? 'pauseScr' : null); last = performance.now(); }
 window.onBack = () => {
   if ($('menu').classList.contains('on')) { if (window.Android && Android.exit) Android.exit(); return; }
+  if (sheetPid) return closeSheet();
+  if (buildMode) { buildMode = null; setBanner(null); return; }
   if ($('overScr').classList.contains('on') || phase === 'spectate') return toMenu();
   pause(!paused);
 };
@@ -887,7 +1568,7 @@ window.onAppResume = () => { last = performance.now(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) window.onAppPause(); });
 window.addEventListener('resize', resize);
 
-/* ============================================================ loop */
+/* ================================================================ loop */
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.25, (now - last) / 1000); last = now;
@@ -900,12 +1581,14 @@ function frame(now) {
     }
   }
   if (now - hudT > 150) { hudT = now; updateHud(); }
-  if (needRender || boats.length || ripples.length || phase === 'spawn') { render(); needRender = false; }
+  if (needRender || boats.length || trades.length || nukes.length || fx.length || ripples.length || shake || phase === 'spawn') { render(); needRender = false; }
   requestAnimationFrame(frame);
 }
 resize(); applyLang(); syncRatio(); showScreen('menu'); startDemo();
 requestAnimationFrame(frame);
-window.RR = { step, get players() { return players; }, get totalLand() { return totalLand; }, startGame, beginPlay, get phase() { return phase; } };
+window.RR = { step, get players() { return players; }, get units() { return units; }, get totalLand() { return totalLand; }, startGame, beginPlay,
+  get phase() { return phase; }, tryBuild, launchAttack, get trades() { return trades; }, get nukes() { return nukes; }, settings,
+  get gameTime() { return gameTime; } };
 </script>
 </body>
 </html>

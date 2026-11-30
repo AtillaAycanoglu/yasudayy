@@ -42,28 +42,52 @@ zoom vuruşları ve yavaş çekim ölüm anı var.
 
 # Realm Rush
 
-Telefon için toprak fethetme oyunu (territorial.io / openfront.io tarzı). Harita piksel piksel bölünmüş;
-sen ve 10–40 bot, haritanın en büyük kısmını almak için yarışıyorsunuz.
+Telefon için toprak fethetme ve strateji oyunu (openfront.io türünde). Haritayı piksel piksel ele geçir, altın
+kazan, yapı kur, ittifak kur ya da boz, nükleer bomba at. Kurallar ve sayılar türün bilinen modeline göre ayarlandı;
+grafikler, isimler ve kod bu projeye ait.
 
-**Nasıl oynanır**
-- Oyun başında 10 saniye içinde karaya dokunarak başlangıç yerini seç.
-- Sınırındaki tarafsız toprağa ya da bir düşmana dokun: alttaki kaydırıcıda seçtiğin oranda askerle saldırırsın.
-- Ordun yarı doluyken en hızlı büyür; sınırda bekleyip durma.
-- Az toprakta çok askeri olan rakibe saldırmak pahalıdır. Dağ ve tepelerde ilerlemek daha yavaş ve pahalıdır.
-- İki ordu karşı karşıya saldırırsa birbirini yok eder.
-- Denizin karşısındaki karaya dokunursan gemi gönderirsin (aynı anda en fazla 3 gemi).
-- Saldırı etiketine dokunursan geri çekilirsin (askerlerin %75'i geri döner).
-- İki parmakla yakınlaştır, tek parmakla sürükle. Hız 1×/2×/3× ayarlanabilir.
+**Ekonomi**
+- Askerler: başlangıç 25K; sınır toprakla büyür, her şehir +250K ekler. Askerler sınırın yarısı civarındayken en hızlı artar.
+- Altın her saniye gelir. Limanlar diğer limanlara ticaret gemisi yollar: varınca iki taraf da altın kazanır
+  (uzak rota daha kârlı).
+- Yok ettiğin krallığın altını senin olur.
+
+**Savaş**
+- Sınırındaki tarafsız toprağa ya da düşmana dokun: kaydırıcıdaki oranda askerle saldırırsın.
+- Kayıplar araziye (ova, tepe, dağ), iki ordunun oranına ve savunanın yoğunluğuna bağlıdır.
+- Karşılıklı saldıran ordular birbirini yok eder. Saldırı etiketine dokunursan geri çekilirsin.
+- Denizin karşısına dokunursan çıkarma gemisi gider (en fazla 3).
+- Tek bir düşmanla çevrilmiş kopuk toprakları o düşman ilhak eder.
+- Başlangıçtan sonraki 5 saniye boyunca oyunculara saldırılamaz.
+
+**Yapılar ve birimler** (aynı türden her yenisi daha pahalı)
+
+| Yapı | Fiyat | Etkisi |
+|---|---|---|
+| Şehir | 125K, her yenisinde 2 kat (en fazla 1M) | Asker sınırına +250K |
+| Liman | 125K, her yenisinde 2 kat (en fazla 1M) | Ticaret gemileri yollar, savaş gemisi üretir |
+| Savunma kulesi | 50K, 100K … en fazla 250K | Çevresindeki toprağı almak 5 kat kayıplı, 3 kat yavaş |
+| Füze silosu | 1M | Bomba fırlatır, 9 sn'de bir dolar |
+| SAM | 1.5M, 3M | Menzilindeki bombaları düşürür, 9 sn'de bir dolar |
+| Savaş gemisi | 250K, 500K … en fazla 1M | Çıkarma gemilerini batırır, düşmanın ticaret gemilerine el koyar, gemilerle çatışır |
+| Atom bombası | 750K | Küçük alanı yakar, askerleri öldürür, yapıları yıkar, radyasyon bırakır |
+| Hidrojen bombası | 5M | Çok geniş alanı yok eder |
+
+**Diplomasi**
+- Bir krallığa uzun bas ya da sıralamada adına dokun. Panelden ittifak teklif edebilir, ittifakı bozabilir,
+  asker, altın ya da emoji gönderebilirsin.
+- İttifak 5 dakika sürer. Müttefike saldırılamaz.
+- İttifakı bozan ya da müttefikini bombalayan 30 saniye hain sayılır: savunması yarıya düşer.
+- Botlar da birbirleriyle ve seninle ittifak kurar, teklif yollar, emojiyle tepki verir, bazen ihanet eder.
+
+**Rakipler**
+- Uluslar: yapay zekâ. Genişler, yapı kurar, ittifak kurar, bomba atar.
+  Zorluk Kolay, Orta, Zor ya da İmkânsız olabilir.
+- Kabileler: zayıf, kalabalık rakipler.
 - Karaların %80'ini alan kazanır.
 
-**İçerik**
-- 3 harita tipi (Kıta, Adalar, Pangea), her oyunda yeniden üretilir.
-- 3 zorluk seviyesi, 10/20/30/40 rakip.
-- Menü arkasında botların kendi aralarında oynadığı canlı harita.
-- Türkçe ve İngilizce.
-
 **Dosyalar**
-- `realm/index.html`: oyunun tamamı (tarayıcıda da açılıp oynanabilir)
-- `android-realm/`: oyunu tam ekran WebView içinde açan Android aktivitesi
-- `tools/build_realm_apk.sh`: `dist/realm-rush.apk` üretir (Glowbird ile aynı araçlar)
+- `realm/index.html`: oyunun tamamı (tarayıcıda da oynanabilir)
+- `android-realm/`: oyunu tam ekran açan Android aktivitesi
+- `tools/build_realm_apk.sh`: `dist/realm-rush.apk` üretir
 - `dist/realm-rush.apk`: hazır APK (Android 7.0+)

@@ -23,7 +23,7 @@ echo "> icon"
 node "$ROOT/tools/make_realm_icon.js" "$B/icon.png"
 
 echo "> pack"
-APK_PACKAGE=com.yasudayy.realm APK_LABEL="Realm Rush" APK_VERSION_CODE=1 APK_VERSION_NAME=1.0 APK_SHARE_PROVIDER=0 \
+APK_PACKAGE=com.yasudayy.realm APK_LABEL="Realm Rush" APK_VERSION_CODE=2 APK_VERSION_NAME=2.0 APK_SHARE_PROVIDER=0 \
   python3 "$ROOT/tools/pack_apk.py" "$B/classes.dex" "$ROOT/realm" "$B/icon.png" "$B/unsigned.apk"
 
 echo "> sign"

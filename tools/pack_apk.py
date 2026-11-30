@@ -17,8 +17,8 @@ import zlib
 PACKAGE = "com.pirpir.game"
 ACTIVITY = "com.pirpir.game.MainActivity"
 LABEL = "Glowbird"
-VERSION_CODE = 5
-VERSION_NAME = "1.4"
+VERSION_CODE = 6
+VERSION_NAME = "1.5"
 MIN_SDK = 24
 TARGET_SDK = 34
 

@@ -17,7 +17,6 @@ zoom vuruşları ve yavaş çekim ölüm anı var.
   - kapanan sütunlar
   - yanıp sönen lazerler
   - karşıdan gelen kuş sürüsü
-  - ters yerçekimi bölgesi
 - Güçlendirmeler:
   - kalkan
   - mıknatıs

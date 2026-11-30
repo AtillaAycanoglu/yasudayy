@@ -37,3 +37,7 @@ zoom vuruşları ve yavaş çekim ölüm anı var.
 - `android/`: oyunu tam ekran WebView içinde açan Android aktivitesi
 - `tools/build_apk.sh`: Android SDK olmadan `dist/glowbird.apk` üretir (JDK, Node/Playwright ve Python 3 yeterli)
 - `dist/glowbird.apk`: hazır APK (Android 7.0+)
+
+---
+
+**Ayrıca:** [`ikimiz/`](ikimiz/README.md): ikimiz için widget'lı çift uygulaması (gün sayacı, günün sorusu, mesafe). APK: `dist/ikimiz.apk`

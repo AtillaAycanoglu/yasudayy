@@ -1,3 +1,4 @@
 build/
 android/*.p12
 ikimiz/*.p12
+__pycache__/

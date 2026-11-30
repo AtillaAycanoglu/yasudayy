@@ -37,3 +37,33 @@ zoom vuruşları ve yavaş çekim ölüm anı var.
 - `android/`: oyunu tam ekran WebView içinde açan Android aktivitesi
 - `tools/build_apk.sh`: Android SDK olmadan `dist/glowbird.apk` üretir (JDK, Node/Playwright ve Python 3 yeterli)
 - `dist/glowbird.apk`: hazır APK (Android 7.0+)
+
+---
+
+# Realm Rush
+
+Telefon için toprak fethetme oyunu (territorial.io / openfront.io tarzı). Harita piksel piksel bölünmüş;
+sen ve 10–40 bot, haritanın en büyük kısmını almak için yarışıyorsunuz.
+
+**Nasıl oynanır**
+- Oyun başında 10 saniye içinde karaya dokunarak başlangıç yerini seç.
+- Sınırındaki tarafsız toprağa ya da bir düşmana dokun: alttaki kaydırıcıda seçtiğin oranda askerle saldırırsın.
+- Ordun yarı doluyken en hızlı büyür; sınırda bekleyip durma.
+- Az toprakta çok askeri olan rakibe saldırmak pahalıdır. Dağ ve tepelerde ilerlemek daha yavaş ve pahalıdır.
+- İki ordu karşı karşıya saldırırsa birbirini yok eder.
+- Denizin karşısındaki karaya dokunursan gemi gönderirsin (aynı anda en fazla 3 gemi).
+- Saldırı etiketine dokunursan geri çekilirsin (askerlerin %75'i geri döner).
+- İki parmakla yakınlaştır, tek parmakla sürükle. Hız 1×/2×/3× ayarlanabilir.
+- Karaların %80'ini alan kazanır.
+
+**İçerik**
+- 3 harita tipi (Kıta, Adalar, Pangea), her oyunda yeniden üretilir.
+- 3 zorluk seviyesi, 10/20/30/40 rakip.
+- Menü arkasında botların kendi aralarında oynadığı canlı harita.
+- Türkçe ve İngilizce.
+
+**Dosyalar**
+- `realm/index.html`: oyunun tamamı (tarayıcıda da açılıp oynanabilir)
+- `android-realm/`: oyunu tam ekran WebView içinde açan Android aktivitesi
+- `tools/build_realm_apk.sh`: `dist/realm-rush.apk` üretir (Glowbird ile aynı araçlar)
+- `dist/realm-rush.apk`: hazır APK (Android 7.0+)

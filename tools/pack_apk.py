@@ -14,11 +14,13 @@ import sys
 import zipfile
 import zlib
 
-PACKAGE = "com.pirpir.game"
-ACTIVITY = "com.pirpir.game.MainActivity"
-LABEL = "Glowbird"
-VERSION_CODE = 6
-VERSION_NAME = "1.5"
+# Defaults build Glowbird; other apps in this repo override these through environment variables.
+PACKAGE = os.environ.get("APK_PACKAGE", "com.pirpir.game")
+ACTIVITY = PACKAGE + ".MainActivity"
+LABEL = os.environ.get("APK_LABEL", "Glowbird")
+VERSION_CODE = int(os.environ.get("APK_VERSION_CODE", "6"))
+VERSION_NAME = os.environ.get("APK_VERSION_NAME", "1.5")
+SHARE_PROVIDER = os.environ.get("APK_SHARE_PROVIDER", "1") == "1"
 MIN_SDK = 24
 TARGET_SDK = 34
 
@@ -157,13 +159,14 @@ def manifest():
     x.end("category")
     x.end("intent-filter")
     x.end("activity")
-    x.start("provider", [
-        (A, "name", T_STRING, PACKAGE + ".ShareProvider"),
-        (A, "exported", T_BOOL, 0),
-        (A, "authorities", T_STRING, PACKAGE + ".share"),
-        (A, "grantUriPermissions", T_BOOL, 0xFFFFFFFF),
-    ])
-    x.end("provider")
+    if SHARE_PROVIDER:
+        x.start("provider", [
+            (A, "name", T_STRING, PACKAGE + ".ShareProvider"),
+            (A, "exported", T_BOOL, 0),
+            (A, "authorities", T_STRING, PACKAGE + ".share"),
+            (A, "grantUriPermissions", T_BOOL, 0xFFFFFFFF),
+        ])
+        x.end("provider")
     x.end("application")
     x.end("manifest")
     return x.build()
@@ -186,7 +189,7 @@ def resources(icon_path):
     typ += config + struct.pack("<I", 0) + entry
 
     pkg_header = 288
-    name = "com.pirpir.game".encode("utf-16-le").ljust(256, b"\x00")
+    name = PACKAGE.encode("utf-16-le").ljust(256, b"\x00")
     type_off = pkg_header
     key_off = type_off + len(type_pool)
     pkg_body = type_pool + key_pool + spec + typ
